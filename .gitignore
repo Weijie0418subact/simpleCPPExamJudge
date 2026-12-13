@@ -1,0 +1,7 @@
+desktop/bin/
+desktop/obj/
+desktop/publish/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

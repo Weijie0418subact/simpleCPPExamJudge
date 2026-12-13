@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期末考題庫 Online Judge</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">OJ</span>
+      <div>
+        <h1>期末考題庫線上評測系統</h1>
+        <p class="subtitle">依期末考原始程式碼逆向還原（共 20 題）</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="progress-wrap" title="本地端通關進度">
+        <span id="progress-text">已通過 0 / 20</span>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="toolchain-badge" class="toolchain-badge">偵測編譯器中...</div>
+      <button id="help-btn" class="icon-btn" type="button" title="這 20 題有用到的 #include 函式庫說明">?</button>
+    </div>
+  </header>
+
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <input id="search-input" type="search" placeholder="搜尋題號、題名或標籤..." />
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">全部</button>
+          <button class="filter-btn" data-filter="todo">未通過</button>
+          <button class="filter-btn" data-filter="ac">已通過</button>
+        </div>
+      </div>
+      <ul id="problem-list" class="problem-list"></ul>
+    </aside>
+
+    <div class="splitter-v" id="splitter-sidebar" title="左右拖曳調整題目列表寬度"></div>
+
+    <main class="workspace" id="workspace">
+      <section class="pane editor-pane" id="editor-pane">
+        <div class="editor-toolbar">
+          <div class="toolbar-left">
+            <label for="lang-select" class="sr-only">程式語言</label>
+            <select id="lang-select" class="select-input">
+              <option value="cpp_gpp">C++ (g++ C++17)</option>
+              <option value="cpp_msvc">C++ (MSVC cl.exe)</option>
+              <option value="cpp_clang">C++ (Clang++ C++17)</option>
+              <option value="python">Python 3</option>
+            </select>
+            <button id="template-btn" class="btn btn-ghost btn-sm" type="button">載入範本</button>
+            <button id="clear-btn" class="btn btn-ghost btn-sm" type="button">清空</button>
+          </div>
+          <div class="toolbar-right">
+            <button id="custom-toggle-btn" class="btn btn-secondary btn-sm" type="button">自訂測試</button>
+            <button id="submit-btn" class="btn btn-primary" type="button">提交評測 (Ctrl+Enter)</button>
+          </div>
+        </div>
+
+        <div class="editor-wrap">
+          <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+          <div class="editor-code-stage">
+            <pre id="code-highlight" class="code-highlight" aria-hidden="true"></pre>
+            <textarea
+              id="code-editor"
+              class="code-editor"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="在此輸入 C++ 或 Python 程式碼..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="custom-panel" class="custom-panel" style="display: none;">
+          <div class="custom-grid">
+            <div class="custom-col">
+              <div class="custom-col-head">
+                <span>自訂輸入 (stdin)</span>
+                <div class="custom-head-btns">
+                  <button id="fill-sample-btn" class="btn btn-ghost btn-xs" type="button">填入範例 1</button>
+                  <button id="run-custom-btn" class="btn btn-secondary btn-xs" type="button">執行測試</button>
+                </div>
+              </div>
+              <textarea id="custom-stdin" class="io-box" spellcheck="false" placeholder="輸入測試資料..."></textarea>
+            </div>
+            <div class="custom-col">
+              <div class="custom-col-head">
+                <span>輸出結果 (stdout / stderr)</span>
+                <span id="custom-status" class="custom-status"></span>
+              </div>
+              <pre id="custom-output" class="io-output"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="splitter-h" id="splitter-verdict" title="上下拖曳調整評測結果高度"></div>
+
+        <div id="verdict-panel" class="verdict-panel">
+          <div class="verdict-empty">尚未提交評測。撰寫程式碼後點擊「提交評測」即可對 5 組測資評分。</div>
+        </div>
+      </section>
+
+      <div class="splitter-v" id="splitter-workspace" title="左右拖曳調整編輯器與題目寬度"></div>
+
+      <section class="pane problem-pane" id="problem-pane">
+        <div class="problem-header">
+          <div class="problem-title-row">
+            <span id="prob-id" class="prob-id-pill">P01</span>
+            <h2 id="prob-title">載入中...</h2>
+            <span id="prob-diff" class="diff-pill">基礎</span>
+          </div>
+          <div class="problem-meta">
+            <span id="prob-source" class="meta-item">來源：-</span>
+            <span id="prob-limit" class="meta-item">時間限制：2.0 秒</span>
+            <span id="prob-tc-count" class="meta-item">測資：5 組</span>
+          </div>
+          <div id="prob-tags" class="tag-list"></div>
+        </div>
+
+        <div class="problem-body">
+          <div class="section-block">
+            <h3>題目敘述</h3>
+            <div id="prob-statement" class="prose"></div>
+          </div>
+
+          <div class="section-block">
+            <h3>輸入說明</h3>
+            <div id="prob-input-spec" class="prose"></div>
+          </div>
+
+          <div class="section-block">
+            <h3>輸出說明</h3>
+            <div id="prob-output-spec" class="prose"></div>
+          </div>
+
+          <div id="prob-note-wrap" class="section-block note-box" style="display: none;">
+            <h3>備註</h3>
+            <div id="prob-note" class="prose"></div>
+          </div>
+
+          <div class="section-block">
+            <h3>範例測資</h3>
+            <div id="samples-container" class="samples-container"></div>
+          </div>
+
+          <div class="section-block">
+            <details id="ref-details" class="ref-details">
+              <summary>查看原始參考解答（C++）</summary>
+              <div class="ref-actions">
+                <button id="copy-ref-btn" class="btn btn-sm btn-ghost" type="button">複製參考解答</button>
+                <button id="load-ref-btn" class="btn btn-sm btn-secondary" type="button">載入到編輯器</button>
+              </div>
+              <pre id="ref-code" class="code-preview"></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="help-modal-title">20 題常用 #include 函式庫速查</h2>
+          <p class="modal-sub">以下整理這 20 題實際使用到的標頭檔（文字可直接選取或一鍵複製）</p>
+        </div>
+        <div class="modal-actions">
+          <button id="copy-all-headers-btn" class="btn btn-secondary btn-sm" type="button">複製全部 #include</button>
+          <button id="close-help-btn" class="btn btn-ghost btn-sm" type="button" aria-label="關閉">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="headers-list" class="headers-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
