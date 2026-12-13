@@ -551,9 +551,14 @@ def judge_submission(problem: Dict[str, Any], language: str, code: str) -> Dict[
         total_time_ms = 0.0
         overall_verdict = "AC"
 
+        is_macos = get_platform_name() == "macos"
         for idx, tc in enumerate(testcases, start=1):
             tc_input = tc.get("input", "")
-            tc_expected = tc.get("output", "")
+            tc_expected = (
+                tc.get("output_macos")
+                if is_macos and tc.get("output_macos") is not None
+                else tc.get("output", "")
+            )
             run_res = _run_once(prep["cmd"], prep["env"], tc_input, time_limit, workdir)
             total_time_ms += run_res["time_ms"]
 

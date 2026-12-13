@@ -40,6 +40,15 @@ def public_problem_summary(p: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def public_problem_detail(p: Dict[str, Any]) -> Dict[str, Any]:
+    is_macos = judge.get_platform_name() == "macos"
+    samples = []
+    testcases = p.get("testcases", [])
+    for idx, s in enumerate(p.get("samples", [])):
+        out = s.get("output", "")
+        if is_macos and idx < len(testcases) and testcases[idx].get("output_macos") is not None:
+            out = testcases[idx]["output_macos"]
+        samples.append({"input": s.get("input", ""), "output": out})
+
     return {
         "id": p["id"],
         "source_file": p["source_file"],
@@ -51,8 +60,8 @@ def public_problem_detail(p: Dict[str, Any]) -> Dict[str, Any]:
         "input_spec": p["input_spec"],
         "output_spec": p["output_spec"],
         "note": p.get("note", ""),
-        "samples": p.get("samples", []),
-        "testcase_count": len(p.get("testcases", [])),
+        "samples": samples,
+        "testcase_count": len(testcases),
         "reference_code": p.get("reference_code", ""),
     }
 

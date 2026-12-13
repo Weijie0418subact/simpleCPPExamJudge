@@ -91,13 +91,14 @@ README_MAC = """期末考題庫 Online Judge — macOS 使用說明
 def add_file(zf: zipfile.ZipFile, src_path: str, arcname: str, executable: bool = False) -> None:
     with open(src_path, "rb") as f:
         data = f.read()
-    if arcname.endswith((".command", ".sh", ".py")) or executable:
+    if arcname.endswith((".command", ".sh", ".py")):
         data = data.replace(b"\r\n", b"\n")
     add_bytes(zf, data, arcname, executable=executable)
 
 
 def add_bytes(zf: zipfile.ZipFile, data: bytes, arcname: str, executable: bool = False) -> None:
     zi = zipfile.ZipInfo(arcname)
+    zi.create_system = 3  # UNIX permissions preserved by macOS Archive Utility
     zi.compress_type = zipfile.ZIP_DEFLATED
     mode = 0o755 if executable else 0o644
     zi.external_attr = ((stat.S_IFREG | mode) & 0xFFFF) << 16

@@ -9,17 +9,159 @@ on:
       tag:
         description: 'Release tag name'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.0.1'
 
 permissions:
   contents: write
 
 jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Universal macOS .app (arm64 + x86_64)
+        run: |
+          mkdir -p dist_mac/FinalExamJudge.app/Contents/MacOS
+          mkdir -p dist_mac/FinalExamJudge.app/Contents/Resources
+
+          swiftc -swift-version 5 -O -target arm64-apple-macos12.0 \
+            mac/Main.swift -framework Cocoa -framework WebKit \
+            -o dist_mac/FinalExamJudge-arm64
+
+          swiftc -swift-version 5 -O -target x86_64-apple-macos12.0 \
+            mac/Main.swift -framework Cocoa -framework WebKit \
+            -o dist_mac/FinalExamJudge-x86_64
+
+          lipo -create \
+            dist_mac/FinalExamJudge-arm64 \
+            dist_mac/FinalExamJudge-x86_64 \
+            -output dist_mac/FinalExamJudge.app/Contents/MacOS/FinalExamJudge
+
+          rm -f dist_mac/FinalExamJudge-arm64 dist_mac/FinalExamJudge-x86_64
+          chmod 755 dist_mac/FinalExamJudge.app/Contents/MacOS/FinalExamJudge
+
+          python3 - << 'PYEOF'
+          import textwrap
+          plist = textwrap.dedent("""\
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>CFBundleName</key>
+              <string>FinalExamJudge</string>
+              <key>CFBundleDisplayName</key>
+              <string>期末考題庫 Online Judge</string>
+              <key>CFBundleIdentifier</key>
+              <string>com.weijie.finalexamjudge</string>
+              <key>CFBundleVersion</key>
+              <string>1.0.1</string>
+              <key>CFBundleShortVersionString</key>
+              <string>1.0.1</string>
+              <key>CFBundlePackageType</key>
+              <string>APPL</string>
+              <key>CFBundleExecutable</key>
+              <string>FinalExamJudge</string>
+              <key>LSMinimumSystemVersion</key>
+              <string>12.0</string>
+              <key>NSHighResolutionCapable</key>
+              <true/>
+          </dict>
+          </plist>
+          """)
+          with open("dist_mac/FinalExamJudge.app/Contents/Info.plist", "w", encoding="utf-8", newline="\n") as f:
+              f.write(plist)
+          PYEOF
+
+          cp server.py judge.py problems.json PROBLEMS.md mac/app_mac.py dist_mac/FinalExamJudge.app/Contents/Resources/
+          cp -R static dist_mac/FinalExamJudge.app/Contents/Resources/static
+          cp mac/start_mac.command dist_mac/start_mac.command
+          chmod 755 dist_mac/start_mac.command
+
+      - name: Generate macOS P11 expected outputs and verify all 20 problems
+        run: |
+          python3 -X utf8 - << 'PYEOF'
+          import json, os, sys
+          res_dir = os.path.abspath("dist_mac/FinalExamJudge.app/Contents/Resources")
+          sys.path.insert(0, res_dir)
+          import judge
+
+          prob_path = os.path.join(res_dir, "problems.json")
+          with open(prob_path, "r", encoding="utf-8") as f:
+              problems = json.load(f)
+
+          for p in problems:
+              if p["id"] == "P11":
+                  for tc in p["testcases"]:
+                      res = judge.run_custom("cpp_clang", p["reference_code"], tc["input"], time_limit=5.0)
+                      assert res["status"] == "OK", res
+                      tc["output_macos"] = res["stdout"]
+                  for idx, s in enumerate(p["samples"]):
+                      s["output"] = p["testcases"][idx]["output_macos"]
+
+          with open(prob_path, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(problems, f, ensure_ascii=False, indent=2)
+
+          for p in problems:
+              r = judge.judge_submission(p, "cpp_clang", p["reference_code"])
+              print(f"{p['id']} (cpp_clang) -> {r['verdict']} [{r['passed']}/{r['total']}]")
+              assert r["verdict"] == "AC" and r["passed"] == 5, f"{p['id']} failed: {r}"
+          PYEOF
+
+      - name: Ad-hoc codesign and test FinalExamJudge.app --self-test
+        run: |
+          codesign --force --deep --sign - dist_mac/FinalExamJudge.app
+          ./dist_mac/FinalExamJudge.app/Contents/MacOS/FinalExamJudge --self-test
+
+      - name: Package FinalExamJudge-macOS.zip
+        run: |
+          python3 - << 'PYEOF'
+          import textwrap
+          txt = textwrap.dedent("""\
+          期末考題庫 Online Judge — macOS 版 (Universal: Apple Silicon & Intel)
+          ==================================================================
+
+          【啟動方式】
+          1. 雙擊 FinalExamJudge.app 即可開啟獨立原生深色視窗（內建 WKWebView）。
+          2. 若未預先安裝 C++ 編譯器，請先於「終端機」執行一次：
+             xcode-select --install
+
+          【若 macOS 顯示「無法驗證開發者」或「無法打開」】
+          因本程式未付費向 Apple 公證，第一次從網路下載解壓後可能被 macOS Gatekeeper 阻擋：
+          - 方法 1（推薦）：在終端機切換到解壓資料夾後執行：
+            xattr -cr FinalExamJudge.app start_mac.command
+            之後即可直接雙擊 FinalExamJudge.app 打開。
+          - 方法 2：到「系統設定」→「隱私權與安全性」→ 最下方點選「仍要打開」。
+          - 方法 3（瀏覽器備援）：直接雙擊 start_mac.command 啟動網頁版。
+          """)
+          with open("dist_mac/README_MAC.txt", "w", encoding="utf-8", newline="\n") as f:
+              f.write(txt)
+          PYEOF
+          (cd dist_mac && zip -ry ../FinalExamJudge-macOS.zip FinalExamJudge.app start_mac.command README_MAC.txt)
+
+      - name: Upload macOS zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-release-zip
+          path: FinalExamJudge-macOS.zip
+
   release:
+    needs: build-macos
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Download macOS zip artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-release-zip
+          path: release_assets
+
+      - name: Prepare Windows zip asset
+        run: |
+          cp releases/FinalExamJudge-Windows-x64.zip release_assets/FinalExamJudge-Windows-x64.zip
 
       - name: Determine release tag
         id: meta
@@ -45,13 +187,13 @@ jobs:
 
           ### 雙平台下載
           - **Windows x64**：下載 `FinalExamJudge-Windows-x64.zip`，解壓後雙擊 `FinalExamJudge.exe` 即可開啟（WebView2 桌面版，免開網路連接埠）。
-          - **macOS (Apple Silicon / Intel)**：下載 `FinalExamJudge-macOS.zip`，解壓後雙擊 `FinalExamJudge.app` 或 `start_mac.command` 啟動（若遇 Gatekeeper 提示請右鍵 → 打開，並先確認已安裝 `xcode-select --install`）。
+          - **macOS (Universal: Apple Silicon & Intel)**：下載 `FinalExamJudge-macOS.zip`，解壓後雙擊 `FinalExamJudge.app` 開啟原生深色 `WKWebView` 視窗。
+            - **macOS 首次開啟提醒**：若出現「無法打開」或「無法驗證開發者」（Gatekeeper 隔離屬性），請在解壓資料夾執行 `xattr -cr FinalExamJudge.app start_mac.command`，或到「系統設定 → 隱私權與安全性」點選「仍要打開」；若未安裝編譯器請執行 `xcode-select --install`。
 
-          ### 主要功能
-          - 深色護眼三欄式版面（左側編輯器、右側題目敘述、可自由拖曳分隔線調整比例）
-          - MSVC Dark+ 語法著色、成對符號自動補全 (`{{` `(` `[` `"` `'`)、智慧縮排
-          - 支援 **g++ (C++17)**、**MSVC (`cl.exe`)**、**Clang++** 與 **Python 3**
-          - 標題列 **`?`** 按鈕一鍵速查與複製 20 題常用 `#include` 函式庫
+          ### 更新內容
+          - **macOS 原生編譯修正**：由 GitHub `macos-latest` 編譯真正支援 Apple Silicon & Intel 的 Universal Mach-O 執行檔 (`WKWebView`) 並修復壓縮檔權限問題。
+          - **macOS 隨機數測資適配**：針對 P11 (`srand`/`rand`) 內建 macOS 平台對應輸出驗證。
+          - **深色護眼編輯器**：MSVC Dark+ 語法著色、成對符號自動補全 (`{{` `(` `[` `"` `'`)、三區可拖曳調整大小、標題列 **`?`** `#include` 速查視窗。
           """)
           with open("/tmp/release_notes.md", "w", encoding="utf-8") as f:
               f.write(notes)
@@ -59,14 +201,14 @@ jobs:
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" \
-              releases/FinalExamJudge-Windows-x64.zip \
-              releases/FinalExamJudge-macOS.zip \
+              release_assets/FinalExamJudge-Windows-x64.zip \
+              release_assets/FinalExamJudge-macOS.zip \
               --clobber
             gh release edit "$TAG" --notes-file /tmp/release_notes.md
           else
             gh release create "$TAG" \
-              releases/FinalExamJudge-Windows-x64.zip \
-              releases/FinalExamJudge-macOS.zip \
+              release_assets/FinalExamJudge-Windows-x64.zip \
+              release_assets/FinalExamJudge-macOS.zip \
               --title "期末考題庫 Online Judge $TAG" \
               --notes-file /tmp/release_notes.md
           fi
