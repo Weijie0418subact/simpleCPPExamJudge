@@ -72,22 +72,21 @@ flowchart LR
    - Windows 10 / 11（內建 Microsoft Edge WebView2 Runtime）與 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
    - 至少一種編譯器：MSYS2 / MinGW-w64 (`g++`)、Visual Studio (`MSVC cl.exe`) 或 `Python 3`
 
-### macOS 版（Apple Silicon & Intel）
+### macOS 版（Universal：Apple Silicon & Intel）
 
-1. 下載 `FinalExamJudge-macOS.zip` 並解壓縮。
+1. 下載 `FinalExamJudge-macOS.zip` 並解壓縮（內含原生編譯的 `FinalExamJudge.app` 與深色 `WKWebView` 視窗）。
 2. 若尚未安裝 C++ 編譯器，請先於終端機執行一次：
    ```bash
    xcode-select --install
    ```
-3. **雙擊 `FinalExamJudge.app`** 或 **`start_mac.command`** 啟動。
-   - **若遇 macOS Gatekeeper「無法驗證開發者」提示**：對檔案按右鍵 → 選擇「**打開 (Open)**」，或於終端機執行：
+3. **雙擊 `FinalExamJudge.app`** 即可啟動！
+   - **若 macOS 顯示「無法打開應用程式」或「無法驗證開發者」**：
+     因本程式未付費向 Apple 公證，第一次從網路下載解壓會帶有 macOS 隔離屬性（Gatekeeper）。請打開終端機切換到解壓資料夾執行：
      ```bash
      xattr -cr FinalExamJudge.app start_mac.command
      ```
-   - **（選用）啟用 macOS 原生獨立視窗**：若不想透過瀏覽器分頁開啟，可安裝 `pywebview`：
-     ```bash
-     pip3 install pywebview
-     ```
+     或到「**系統設定 → 隱私權與安全性**」最下方點擊「**仍要打開**」。
+   - **備援啟動**：若想改用瀏覽器開啟，也可直接雙擊 `start_mac.command`。
 
 ### 從原始碼執行（跨平台）
 
