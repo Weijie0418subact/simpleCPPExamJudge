@@ -59,11 +59,14 @@ flowchart LR
 
 ## 下載與安裝指南
 
-本專案已於 [`releases/`](releases/) 目錄提供打包好的雙平台壓縮檔，下載解壓後即可使用：
+請前往 [**GitHub Releases 最新版本頁面**](https://github.com/Weijie0418subact/simpleCPPExamJudge/releases/latest) 下載對應作業系統的壓縮檔（或從專案 [`releases/`](releases/) 目錄取得）：
+
+- Windows x64：[`FinalExamJudge-Windows-x64.zip`](https://github.com/Weijie0418subact/simpleCPPExamJudge/releases/latest/download/FinalExamJudge-Windows-x64.zip)
+- macOS：[`FinalExamJudge-macOS.zip`](https://github.com/Weijie0418subact/simpleCPPExamJudge/releases/latest/download/FinalExamJudge-macOS.zip)
 
 ### Windows x64 版
 
-1. 下載 [`releases/FinalExamJudge-Windows-x64.zip`](releases/FinalExamJudge-Windows-x64.zip) 並解壓縮（確保 `FinalExamJudge.exe`、`static/`、`problems.json` 在同一資料夾）。
+1. 下載 `FinalExamJudge-Windows-x64.zip` 並解壓縮（確保 `FinalExamJudge.exe`、`static/`、`problems.json` 在同一資料夾）。
 2. **雙擊 `FinalExamJudge.exe`** 即可啟動！
 3. **環境需求**：
    - Windows 10 / 11（內建 Microsoft Edge WebView2 Runtime）與 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
@@ -71,7 +74,7 @@ flowchart LR
 
 ### macOS 版（Apple Silicon & Intel）
 
-1. 下載 [`releases/FinalExamJudge-macOS.zip`](releases/FinalExamJudge-macOS.zip) 並解壓縮。
+1. 下載 `FinalExamJudge-macOS.zip` 並解壓縮。
 2. 若尚未安裝 C++ 編譯器，請先於終端機執行一次：
    ```bash
    xcode-select --install

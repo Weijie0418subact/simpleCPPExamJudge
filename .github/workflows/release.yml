@@ -1,0 +1,72 @@
+name: Publish Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          python3 - << 'PYEOF'
+          import os, textwrap
+          tag = os.environ["TAG"]
+          notes = textwrap.dedent(f"""\
+          ## 期末考題庫線上評測系統 ({tag})
+
+          收錄 20 題逆向還原期末考題庫（100 組測資）與單機版 Online Judge 系統。
+
+          ### 雙平台下載
+          - **Windows x64**：下載 `FinalExamJudge-Windows-x64.zip`，解壓後雙擊 `FinalExamJudge.exe` 即可開啟（WebView2 桌面版，免開網路連接埠）。
+          - **macOS (Apple Silicon / Intel)**：下載 `FinalExamJudge-macOS.zip`，解壓後雙擊 `FinalExamJudge.app` 或 `start_mac.command` 啟動（若遇 Gatekeeper 提示請右鍵 → 打開，並先確認已安裝 `xcode-select --install`）。
+
+          ### 主要功能
+          - 深色護眼三欄式版面（左側編輯器、右側題目敘述、可自由拖曳分隔線調整比例）
+          - MSVC Dark+ 語法著色、成對符號自動補全 (`{{` `(` `[` `"` `'`)、智慧縮排
+          - 支援 **g++ (C++17)**、**MSVC (`cl.exe`)**、**Clang++** 與 **Python 3**
+          - 標題列 **`?`** 按鈕一鍵速查與複製 20 題常用 `#include` 函式庫
+          """)
+          with open("/tmp/release_notes.md", "w", encoding="utf-8") as f:
+              f.write(notes)
+          PYEOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              releases/FinalExamJudge-Windows-x64.zip \
+              releases/FinalExamJudge-macOS.zip \
+              --clobber
+            gh release edit "$TAG" --notes-file /tmp/release_notes.md
+          else
+            gh release create "$TAG" \
+              releases/FinalExamJudge-Windows-x64.zip \
+              releases/FinalExamJudge-macOS.zip \
+              --title "期末考題庫 Online Judge $TAG" \
+              --notes-file /tmp/release_notes.md
+          fi
