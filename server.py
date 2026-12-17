@@ -30,6 +30,7 @@ PROBLEMS_MAP = {p["id"]: p for p in PROBLEMS_LIST}
 def public_problem_summary(p: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "id": p["id"],
+        "unit": p.get("unit", "CPC17.5-CCEB-1111"),
         "source_file": p["source_file"],
         "title": p["title"],
         "difficulty": p["difficulty"],
@@ -51,6 +52,7 @@ def public_problem_detail(p: Dict[str, Any]) -> Dict[str, Any]:
 
     return {
         "id": p["id"],
+        "unit": p.get("unit", "CPC17.5-CCEB-1111"),
         "source_file": p["source_file"],
         "title": p["title"],
         "difficulty": p["difficulty"],

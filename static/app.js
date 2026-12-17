@@ -80,13 +80,92 @@ const VERDICT_LABEL = {
 const STORAGE_STATUS_KEY = "final_exam_oj_status_v1";
 const STORAGE_CODE_KEY = "final_exam_oj_code_v2";
 const STORAGE_LAYOUT_KEY = "final_exam_oj_layout_v1";
+const STORAGE_SETTINGS_KEY = "final_exam_oj_settings_v2";
+
+const THEME_PRESETS = {
+  aurora: {
+    name: "沉穩極光",
+    scheme: "dark",
+    accent: "#06b6d4",
+    accent2: "#10b981",
+    bg: "#0c0e12",
+    panel: "#13161c",
+    panel2: "#1a1e26",
+    editorBg: "#0f1217",
+    text: "#e5e9f0",
+    muted: "#8e96a4"
+  },
+  mint: {
+    name: "海洋薄荷",
+    scheme: "dark",
+    accent: "#14b8a6",
+    accent2: "#38bdf8",
+    bg: "#07181c",
+    panel: "#0d242a",
+    panel2: "#13323a",
+    editorBg: "#091d22",
+    text: "#e6fffb",
+    muted: "#8bb5bd"
+  },
+  sunset: {
+    name: "活力日落",
+    scheme: "dark",
+    accent: "#f97316",
+    accent2: "#ec4899",
+    bg: "#18101c",
+    panel: "#231729",
+    panel2: "#2f2038",
+    editorBg: "#1b1220",
+    text: "#fff1f2",
+    muted: "#bda3b8"
+  },
+  neon: {
+    name: "午夜霓虹",
+    scheme: "dark",
+    accent: "#8b5cf6",
+    accent2: "#06b6d4",
+    bg: "#090915",
+    panel: "#121226",
+    panel2: "#1b1b36",
+    editorBg: "#0d0d1c",
+    text: "#eef2ff",
+    muted: "#98a2c8"
+  },
+  light: {
+    name: "柔和日間",
+    scheme: "light",
+    accent: "#0284c7",
+    accent2: "#10b981",
+    bg: "#f1f5f9",
+    panel: "#ffffff",
+    panel2: "#e2e8f0",
+    editorBg: "#f8fafc",
+    text: "#0f172a",
+    muted: "#475569"
+  }
+};
+
+const DEFAULT_SETTINGS = {
+  preset: "aurora",
+  accent: THEME_PRESETS.aurora.accent,
+  accent2: THEME_PRESETS.aurora.accent2,
+  bg: THEME_PRESETS.aurora.bg,
+  panel: THEME_PRESETS.aurora.panel,
+  editorBg: THEME_PRESETS.aurora.editorBg,
+  text: THEME_PRESETS.aurora.text,
+  fontSize: 14,
+  autoBrace: true,
+  matchBrace: true
+};
 
 let problems = [];
 let currentProblem = null;
+let selectedUnit = "";
 let filterMode = "all";
 let searchQuery = "";
 let statusMap = loadJsonStorage(STORAGE_STATUS_KEY, {});
 let codeStore = loadJsonStorage(STORAGE_CODE_KEY, {});
+let settingsStore = loadJsonStorage(STORAGE_SETTINGS_KEY, DEFAULT_SETTINGS);
 let layoutStore = loadJsonStorage(STORAGE_LAYOUT_KEY, {
   sidebarWidth: 250,
   editorPct: 52,
@@ -169,7 +248,23 @@ const el = {
   splitterSidebar: document.getElementById("splitter-sidebar"),
   splitterWorkspace: document.getElementById("splitter-workspace"),
   splitterVerdict: document.getElementById("splitter-verdict"),
-  toolchainBadge: document.getElementById("toolchain-badge"),
+  headerSubtitle: document.getElementById("header-subtitle"),
+  unitSelect: document.getElementById("unit-select"),
+  settingsBtn: document.getElementById("settings-btn"),
+  settingsModal: document.getElementById("settings-modal"),
+  closeSettingsBtn: document.getElementById("close-settings-btn"),
+  resetSettingsBtn: document.getElementById("reset-settings-btn"),
+  themePresets: document.getElementById("theme-presets"),
+  setAccent: document.getElementById("set-accent"),
+  setAccent2: document.getElementById("set-accent2"),
+  setBg: document.getElementById("set-bg"),
+  setPanel: document.getElementById("set-panel"),
+  setEditorBg: document.getElementById("set-editor-bg"),
+  setText: document.getElementById("set-text"),
+  setFontSize: document.getElementById("set-font-size"),
+  setFontSizeVal: document.getElementById("set-font-size-val"),
+  setAutoBrace: document.getElementById("set-auto-brace"),
+  setMatchBrace: document.getElementById("set-match-brace"),
   helpBtn: document.getElementById("help-btn"),
   helpModal: document.getElementById("help-modal"),
   closeHelpBtn: document.getElementById("close-help-btn"),
@@ -294,7 +389,7 @@ function span(cls, text) {
   return `<span class="${cls}">${escapeHtml(text)}</span>`;
 }
 
-function highlightCpp(code) {
+function highlightCpp(code, matchedBraces = null) {
   let out = "";
   let i = 0;
   const n = code.length;
@@ -413,13 +508,17 @@ function highlightCpp(code) {
       continue;
     }
 
-    out += escapeHtml(ch);
+    if (matchedBraces && matchedBraces.has(i)) {
+      out += span("tok-brace-match", ch);
+    } else {
+      out += escapeHtml(ch);
+    }
     i++;
   }
   return out;
 }
 
-function highlightPython(code) {
+function highlightPython(code, matchedBraces = null) {
   let out = "";
   let i = 0;
   const n = code.length;
@@ -487,10 +586,61 @@ function highlightPython(code) {
       continue;
     }
 
-    out += escapeHtml(ch);
+    if (matchedBraces && matchedBraces.has(i)) {
+      out += span("tok-brace-match", ch);
+    } else {
+      out += escapeHtml(ch);
+    }
     i++;
   }
   return out;
+}
+
+function findMatchingBraces(code, caretPos) {
+  const matched = new Set();
+  if (!settingsStore.matchBrace || !code) return matched;
+  const pairs = { "{": "}", "(": ")", "[": "]" };
+  const revPairs = { "}": "{", ")": "(", "]": "[" };
+
+  let idx = -1;
+  if (caretPos < code.length && (pairs[code[caretPos]] || revPairs[code[caretPos]])) {
+    idx = caretPos;
+  } else if (caretPos > 0 && (pairs[code[caretPos - 1]] || revPairs[code[caretPos - 1]])) {
+    idx = caretPos - 1;
+  }
+  if (idx === -1) return matched;
+
+  const ch = code[idx];
+  if (pairs[ch]) {
+    const target = pairs[ch];
+    let depth = 0;
+    for (let i = idx; i < code.length; i++) {
+      if (code[i] === ch) depth++;
+      else if (code[i] === target) {
+        depth--;
+        if (depth === 0) {
+          matched.add(idx);
+          matched.add(i);
+          break;
+        }
+      }
+    }
+  } else if (revPairs[ch]) {
+    const target = revPairs[ch];
+    let depth = 0;
+    for (let i = idx; i >= 0; i--) {
+      if (code[i] === ch) depth++;
+      else if (code[i] === target) {
+        depth--;
+        if (depth === 0) {
+          matched.add(idx);
+          matched.add(i);
+          break;
+        }
+      }
+    }
+  }
+  return matched;
 }
 
 function updateEditorVisuals() {
@@ -502,8 +652,9 @@ function updateEditorVisuals() {
   }
   el.lineNumbers.textContent = buf;
 
+  const matched = findMatchingBraces(code, el.codeEditor.selectionStart);
   const isPy = el.langSelect.value === "python";
-  const highlighted = isPy ? highlightPython(code) : highlightCpp(code);
+  const highlighted = isPy ? highlightPython(code, matched) : highlightCpp(code, matched);
   el.codeHighlight.innerHTML = highlighted + (code.endsWith("\n") ? " " : "");
   syncEditorScroll();
 }
@@ -621,6 +772,10 @@ function handleEditorKeydown(e) {
     if (start === end && val[start - 1] === "{" && val[start] === "}") {
       const innerIndent = baseIndent + "  ";
       const text = `\n${innerIndent}\n${baseIndent}`;
+      replaceEditorRange(start, end, text, start + 1 + innerIndent.length);
+    } else if (start === end && settingsStore.autoBrace && val[start - 1] === "{") {
+      const innerIndent = baseIndent + "  ";
+      const text = `\n${innerIndent}\n${baseIndent}}`;
       replaceEditorRange(start, end, text, start + 1 + innerIndent.length);
     } else {
       const extra = val[start - 1] === "{" ? "  " : "";
@@ -752,22 +907,116 @@ function closeHelpModal() {
 // ============================================================
 // Problems, Judge & Custom Run
 // ============================================================
+function applySettings() {
+  const root = document.documentElement;
+  const preset = THEME_PRESETS[settingsStore.preset] || THEME_PRESETS.aurora;
+  root.style.setProperty("color-scheme", preset.scheme || "dark");
+  root.style.setProperty("--accent", settingsStore.accent || DEFAULT_SETTINGS.accent);
+  root.style.setProperty("--accent-2", settingsStore.accent2 || DEFAULT_SETTINGS.accent2);
+  root.style.setProperty("--bg", settingsStore.bg || DEFAULT_SETTINGS.bg);
+  root.style.setProperty("--panel", settingsStore.panel || DEFAULT_SETTINGS.panel);
+  root.style.setProperty("--panel-2", preset.panel2 || settingsStore.panel || DEFAULT_SETTINGS.panel);
+  root.style.setProperty("--editor-bg", settingsStore.editorBg || DEFAULT_SETTINGS.editorBg);
+  root.style.setProperty("--text", settingsStore.text || DEFAULT_SETTINGS.text);
+  root.style.setProperty("--muted", preset.muted || "#93a7c4");
+  root.style.setProperty("--editor-font-size", `${settingsStore.fontSize || 14}px`);
+
+  if (el.setAccent) el.setAccent.value = settingsStore.accent || DEFAULT_SETTINGS.accent;
+  if (el.setAccent2) el.setAccent2.value = settingsStore.accent2 || DEFAULT_SETTINGS.accent2;
+  if (el.setBg) el.setBg.value = settingsStore.bg || DEFAULT_SETTINGS.bg;
+  if (el.setPanel) el.setPanel.value = settingsStore.panel || DEFAULT_SETTINGS.panel;
+  if (el.setEditorBg) el.setEditorBg.value = settingsStore.editorBg || DEFAULT_SETTINGS.editorBg;
+  if (el.setText) el.setText.value = settingsStore.text || DEFAULT_SETTINGS.text;
+  if (el.setFontSize) el.setFontSize.value = String(settingsStore.fontSize || 14);
+  if (el.setFontSizeVal) el.setFontSizeVal.textContent = `${settingsStore.fontSize || 14}px`;
+  if (el.setAutoBrace) el.setAutoBrace.checked = Boolean(settingsStore.autoBrace);
+  if (el.setMatchBrace) el.setMatchBrace.checked = Boolean(settingsStore.matchBrace);
+
+  if (el.themePresets) {
+    el.themePresets.querySelectorAll(".preset-chip").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.preset === settingsStore.preset);
+    });
+  }
+  saveJsonStorage(STORAGE_SETTINGS_KEY, settingsStore);
+  if (el.codeEditor) updateEditorVisuals();
+}
+
+function openSettingsModal() {
+  applySettings();
+  if (el.settingsModal) el.settingsModal.style.display = "flex";
+}
+
+function closeSettingsModal() {
+  if (el.settingsModal) el.settingsModal.style.display = "none";
+}
+
+function populateUnitSelect() {
+  if (!el.unitSelect) return;
+  const units = [];
+  const seen = new Set();
+  for (const p of problems) {
+    const u = p.unit || "CPC17.5-CCEB-1111";
+    if (!seen.has(u)) {
+      seen.add(u);
+      units.push(u);
+    }
+  }
+  el.unitSelect.innerHTML = `<option value="">請選擇</option><option value="all">全部單元（共 ${problems.length} 題）</option>`;
+  for (const u of units) {
+    const cnt = problems.filter((p) => (p.unit || "CPC17.5-CCEB-1111") === u).length;
+    const opt = document.createElement("option");
+    opt.value = u;
+    opt.textContent = `${u} (${cnt})`;
+    el.unitSelect.appendChild(opt);
+  }
+  el.unitSelect.value = selectedUnit;
+  if (el.headerSubtitle) {
+    el.headerSubtitle.textContent = `多單元題庫整合（共 ${units.length} 個單元、${problems.length} 題）`;
+  }
+}
+
 function updateProgress() {
-  const total = problems.length || 20;
-  const acCount = problems.filter((p) => statusMap[p.id] === "AC").length;
+  const scope = !selectedUnit || selectedUnit === "all"
+    ? problems
+    : problems.filter((p) => (p.unit || "CPC17.5-CCEB-1111") === selectedUnit);
+  const total = scope.length;
+  const acCount = scope.filter((p) => statusMap[p.id] === "AC").length;
   el.progressText.textContent = `已通過 ${acCount} / ${total}`;
   const pct = total > 0 ? Math.round((acCount / total) * 100) : 0;
   el.progressFill.style.width = `${pct}%`;
 }
 
+function showUnitEmptyState() {
+  currentProblem = null;
+  el.probId.textContent = "歡迎";
+  el.probTitle.textContent = "請先選擇課程單元";
+  el.probDiff.textContent = "提示";
+  el.probSource.textContent = "單元：尚未選擇";
+  el.probLimit.textContent = "時間限制：-";
+  el.probTcCount.textContent = "測資：-";
+  el.probTags.innerHTML = "";
+  el.probStatement.textContent = "請從左側下拉選單「請選擇」中挑選想要練習的課程單元，或選擇「全部單元」瀏覽所有題目。";
+  el.probInputSpec.textContent = "選擇單元後即可查看完整題目敘述、範例測資與參考解答。";
+  el.probOutputSpec.textContent = "右上角 ⚙ 可開啟設定頁面，自訂主題配色、編輯器字體與括號自動補齊功能。";
+  el.probNoteWrap.style.display = "none";
+  el.samplesContainer.innerHTML = "";
+  el.refCode.textContent = "";
+}
+
 function renderSidebar() {
+  if (!selectedUnit) {
+    el.problemList.innerHTML = `<li class="unit-empty-hint">請先於上方下拉選單<br/>點選 <strong>「請選擇」</strong> 挑選單元</li>`;
+    return;
+  }
   const q = searchQuery.trim().toLowerCase();
   const filtered = problems.filter((p) => {
+    const u = p.unit || "CPC17.5-CCEB-1111";
+    if (selectedUnit !== "all" && u !== selectedUnit) return false;
     const st = statusMap[p.id] || "";
     if (filterMode === "ac" && st !== "AC") return false;
     if (filterMode === "todo" && st === "AC") return false;
     if (!q) return true;
-    const haystack = `${p.id} ${p.title} ${p.source_file} ${(p.tags || []).join(" ")}`.toLowerCase();
+    const haystack = `${p.id} ${p.title} ${u} ${p.source_file} ${(p.tags || []).join(" ")}`.toLowerCase();
     return haystack.includes(q);
   });
 
@@ -796,7 +1045,7 @@ async function selectProblem(pid) {
   el.probId.textContent = currentProblem.id;
   el.probTitle.textContent = currentProblem.title;
   el.probDiff.textContent = currentProblem.difficulty;
-  el.probSource.textContent = `來源：${currentProblem.source_file}`;
+  el.probSource.textContent = `單元：${currentProblem.unit || currentProblem.source_file}`;
   el.probLimit.textContent = `時間限制：${currentProblem.time_limit_sec} 秒`;
   el.probTcCount.textContent = `測資：${currentProblem.testcase_count} 組`;
 
@@ -1036,6 +1285,9 @@ function bindEvents() {
 
   el.codeEditor.addEventListener("scroll", syncEditorScroll);
   el.codeEditor.addEventListener("keydown", handleEditorKeydown);
+  el.codeEditor.addEventListener("keyup", updateEditorVisuals);
+  el.codeEditor.addEventListener("click", updateEditorVisuals);
+  el.codeEditor.addEventListener("select", updateEditorVisuals);
 
   el.templateBtn.addEventListener("click", () => {
     el.codeEditor.value = TEMPLATES[langGroup(el.langSelect.value)];
@@ -1088,6 +1340,91 @@ function bindEvents() {
   el.runCustomBtn.addEventListener("click", runCustomTest);
   el.submitBtn.addEventListener("click", submitSolution);
 
+  if (el.unitSelect) {
+    el.unitSelect.addEventListener("change", () => {
+      selectedUnit = el.unitSelect.value;
+      updateProgress();
+      renderSidebar();
+      if (!selectedUnit) {
+        showUnitEmptyState();
+        return;
+      }
+      const firstMatch = problems.find(
+        (p) => selectedUnit === "all" || (p.unit || "CPC17.5-CCEB-1111") === selectedUnit
+      );
+      if (firstMatch && (!currentProblem || (selectedUnit !== "all" && (currentProblem.unit || "CPC17.5-CCEB-1111") !== selectedUnit))) {
+        selectProblem(firstMatch.id);
+      }
+    });
+  }
+
+  if (el.settingsBtn) el.settingsBtn.addEventListener("click", openSettingsModal);
+  if (el.closeSettingsBtn) el.closeSettingsBtn.addEventListener("click", closeSettingsModal);
+  if (el.settingsModal) {
+    el.settingsModal.addEventListener("click", (e) => {
+      if (e.target === el.settingsModal) closeSettingsModal();
+    });
+  }
+  if (el.resetSettingsBtn) {
+    el.resetSettingsBtn.addEventListener("click", () => {
+      settingsStore = { ...DEFAULT_SETTINGS };
+      applySettings();
+    });
+  }
+  if (el.themePresets) {
+    el.themePresets.addEventListener("click", (e) => {
+      const btn = e.target.closest(".preset-chip");
+      if (!btn) return;
+      const key = btn.dataset.preset;
+      const p = THEME_PRESETS[key];
+      if (!p) return;
+      settingsStore = {
+        ...settingsStore,
+        preset: key,
+        accent: p.accent,
+        accent2: p.accent2,
+        bg: p.bg,
+        panel: p.panel,
+        editorBg: p.editorBg,
+        text: p.text
+      };
+      applySettings();
+    });
+  }
+  const bindColor = (inputEl, field) => {
+    if (!inputEl) return;
+    inputEl.addEventListener("input", () => {
+      settingsStore[field] = inputEl.value;
+      settingsStore.preset = "custom";
+      applySettings();
+    });
+  };
+  bindColor(el.setAccent, "accent");
+  bindColor(el.setAccent2, "accent2");
+  bindColor(el.setBg, "bg");
+  bindColor(el.setPanel, "panel");
+  bindColor(el.setEditorBg, "editorBg");
+  bindColor(el.setText, "text");
+
+  if (el.setFontSize) {
+    el.setFontSize.addEventListener("input", () => {
+      settingsStore.fontSize = Number(el.setFontSize.value) || 14;
+      applySettings();
+    });
+  }
+  if (el.setAutoBrace) {
+    el.setAutoBrace.addEventListener("change", () => {
+      settingsStore.autoBrace = el.setAutoBrace.checked;
+      applySettings();
+    });
+  }
+  if (el.setMatchBrace) {
+    el.setMatchBrace.addEventListener("change", () => {
+      settingsStore.matchBrace = el.setMatchBrace.checked;
+      applySettings();
+    });
+  }
+
   el.helpBtn.addEventListener("click", openHelpModal);
   el.closeHelpBtn.addEventListener("click", closeHelpModal);
   el.helpModal.addEventListener("click", (e) => {
@@ -1105,32 +1442,41 @@ function bindEvents() {
 }
 
 async function init() {
+  applySettings();
   initSplitters();
   bindEvents();
 
+  // 1. Load problems immediately so UI becomes interactive right away
   try {
-    const h = await apiRequest("health");
-    toolchainInfo = h || {};
-    const parts = [];
-    if (h.gpp_available) parts.push("g++ ✓");
-    if (h.msvc_available) parts.push("MSVC ✓");
-    if (h.clang_available) parts.push("Clang++ ✓");
-    if (h.python_available) parts.push("Python ✓");
-
-    const msvcOpt = el.langSelect.querySelector('option[value="cpp_msvc"]');
-    const clangOpt = el.langSelect.querySelector('option[value="cpp_clang"]');
-    if (msvcOpt && h.platform === "macos") {
-      msvcOpt.hidden = true;
+    const data = await apiRequest("problems");
+    problems = data.problems || [];
+    populateUnitSelect();
+    updateProgress();
+    renderSidebar();
+    showUnitEmptyState();
+  } finally {
+    const loader = document.getElementById("app-loader");
+    if (loader) {
+      setTimeout(() => {
+        loader.classList.add("fade-out");
+        setTimeout(() => loader.remove(), 420);
+      }, 320);
     }
-    if (clangOpt && !h.clang_available && h.platform !== "macos") {
-      clangOpt.hidden = true;
-    }
+  }
 
-    if (parts.length > 0) {
-      el.toolchainBadge.textContent = parts.join(" | ");
-      if (h.gpp_available || h.msvc_available || h.clang_available) {
-        el.toolchainBadge.classList.add("ok");
+  // 2. Detect compilers in the background (non-blocking)
+  apiRequest("health")
+    .then((h) => {
+      toolchainInfo = h || {};
+      const msvcOpt = el.langSelect.querySelector('option[value="cpp_msvc"]');
+      const clangOpt = el.langSelect.querySelector('option[value="cpp_clang"]');
+      if (msvcOpt && h.platform === "macos") {
+        msvcOpt.hidden = true;
       }
+      if (clangOpt && !h.clang_available && h.platform !== "macos") {
+        clangOpt.hidden = true;
+      }
+
       if (h.platform === "macos" && h.clang_available) {
         el.langSelect.value = "cpp_clang";
       } else if (!h.gpp_available && h.msvc_available) {
@@ -1138,20 +1484,8 @@ async function init() {
       } else if (!h.gpp_available && h.clang_available) {
         el.langSelect.value = "cpp_clang";
       }
-    } else {
-      el.toolchainBadge.textContent = "未偵測到編譯器";
-    }
-  } catch {
-    el.toolchainBadge.textContent = "後端連線異常";
-  }
-
-  const data = await apiRequest("problems");
-  problems = data.problems || [];
-  updateProgress();
-  renderSidebar();
-  if (problems.length > 0) {
-    await selectProblem(problems[0].id);
-  }
+    })
+    .catch(() => {});
 
   const params = new URLSearchParams(window.location.search);
   const preview = params.get("preview");

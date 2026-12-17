@@ -27,6 +27,7 @@ public sealed class ProblemTestCase
 public sealed class ProblemData
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";
+    [JsonPropertyName("unit")] public string Unit { get; set; } = "CPC17.5-CCEB-1111";
     [JsonPropertyName("source_file")] public string SourceFile { get; set; } = "";
     [JsonPropertyName("title")] public string Title { get; set; } = "";
     [JsonPropertyName("difficulty")] public string Difficulty { get; set; } = "";
@@ -44,6 +45,7 @@ public sealed class ProblemData
 public sealed class ProblemSummaryDto
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";
+    [JsonPropertyName("unit")] public string Unit { get; set; } = "";
     [JsonPropertyName("source_file")] public string SourceFile { get; set; } = "";
     [JsonPropertyName("title")] public string Title { get; set; } = "";
     [JsonPropertyName("difficulty")] public string Difficulty { get; set; } = "";
@@ -55,6 +57,7 @@ public sealed class ProblemSummaryDto
 public sealed class ProblemDetailDto
 {
     [JsonPropertyName("id")] public string Id { get; set; } = "";
+    [JsonPropertyName("unit")] public string Unit { get; set; } = "";
     [JsonPropertyName("source_file")] public string SourceFile { get; set; } = "";
     [JsonPropertyName("title")] public string Title { get; set; } = "";
     [JsonPropertyName("difficulty")] public string Difficulty { get; set; } = "";
@@ -178,6 +181,7 @@ public sealed class JudgeEngine
         _problems.Select(p => new ProblemSummaryDto
         {
             Id = p.Id,
+            Unit = string.IsNullOrEmpty(p.Unit) ? "CPC17.5-CCEB-1111" : p.Unit,
             SourceFile = p.SourceFile,
             Title = p.Title,
             Difficulty = p.Difficulty,
@@ -192,6 +196,7 @@ public sealed class JudgeEngine
         return new ProblemDetailDto
         {
             Id = p.Id,
+            Unit = string.IsNullOrEmpty(p.Unit) ? "CPC17.5-CCEB-1111" : p.Unit,
             SourceFile = p.SourceFile,
             Title = p.Title,
             Difficulty = p.Difficulty,

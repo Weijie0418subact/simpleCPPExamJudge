@@ -4,32 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>期末考題庫 Online Judge</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  <div id="app-loader" class="app-loader">
+    <div class="loader-stage">
+      <div class="loader-ring ring-1"></div>
+      <div class="loader-ring ring-2"></div>
+      <div class="loader-ring ring-3"></div>
+      <img class="loader-logo" src="/favicon.png" alt="OJ" />
+    </div>
+    <div class="loader-title">期末考題庫 Online Judge</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">正在準備題庫與編譯環境...</div>
+  </div>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">OJ</span>
+      <img class="brand-icon" src="/favicon.png" alt="OJ" />
       <div>
         <h1>期末考題庫線上評測系統</h1>
-        <p class="subtitle">依期末考原始程式碼逆向還原（共 20 題）</p>
+        <p id="header-subtitle" class="subtitle">依課程單元題庫整理（載入中...）</p>
       </div>
     </div>
     <div class="topbar-right">
       <div class="progress-wrap" title="本地端通關進度">
-        <span id="progress-text">已通過 0 / 20</span>
+        <span id="progress-text">已通過 0 / 0</span>
         <div class="progress-bar">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
       </div>
-      <div id="toolchain-badge" class="toolchain-badge">偵測編譯器中...</div>
-      <button id="help-btn" class="icon-btn" type="button" title="這 20 題有用到的 #include 函式庫說明">?</button>
+      <button id="settings-btn" class="icon-btn" type="button" title="外觀與編輯器設定">⚙</button>
+      <button id="help-btn" class="icon-btn" type="button" title="常用 #include 函式庫說明">?</button>
     </div>
   </header>
 
   <div class="layout" id="layout">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
+        <select id="unit-select" class="unit-select" aria-label="選擇單元">
+          <option value="">請選擇</option>
+        </select>
         <input id="search-input" type="search" placeholder="搜尋題號、題名或標籤..." />
         <div class="filter-tabs">
           <button class="filter-btn active" data-filter="all">全部</button>
@@ -168,8 +183,8 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 id="help-modal-title">20 題常用 #include 函式庫速查</h2>
-          <p class="modal-sub">以下整理這 20 題實際使用到的標頭檔（文字可直接選取或一鍵複製）</p>
+          <h2 id="help-modal-title">常用 #include 函式庫速查</h2>
+          <p class="modal-sub">以下整理題庫常用到的標頭檔（文字可直接選取或一鍵複製）</p>
         </div>
         <div class="modal-actions">
           <button id="copy-all-headers-btn" class="btn btn-secondary btn-sm" type="button">複製全部 #include</button>
@@ -178,6 +193,81 @@
       </div>
       <div class="modal-body">
         <div id="headers-list" class="headers-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card settings-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="settings-modal-title">系統與外觀設定</h2>
+          <p class="modal-sub">自訂介面配色、主題風格與程式碼編輯器行為（自動儲存於本機）</p>
+        </div>
+        <div class="modal-actions">
+          <button id="reset-settings-btn" class="btn btn-secondary btn-sm" type="button">重設預設</button>
+          <button id="close-settings-btn" class="btn btn-ghost btn-sm" type="button" aria-label="關閉">✕</button>
+        </div>
+      </div>
+      <div class="modal-body settings-body">
+        <div class="settings-section">
+          <h3>快速主題色系</h3>
+          <div id="theme-presets" class="theme-presets">
+            <button type="button" class="preset-chip" data-preset="aurora">清新極光</button>
+            <button type="button" class="preset-chip" data-preset="mint">海洋薄荷</button>
+            <button type="button" class="preset-chip" data-preset="sunset">活力日落</button>
+            <button type="button" class="preset-chip" data-preset="neon">午夜霓虹</button>
+            <button type="button" class="preset-chip" data-preset="light">柔和日間</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>自訂介面顏色</h3>
+          <div class="color-grid">
+            <label class="color-item">
+              <span>主強調色</span>
+              <input id="set-accent" type="color" />
+            </label>
+            <label class="color-item">
+              <span>次強調色</span>
+              <input id="set-accent2" type="color" />
+            </label>
+            <label class="color-item">
+              <span>背景底色</span>
+              <input id="set-bg" type="color" />
+            </label>
+            <label class="color-item">
+              <span>面板底色</span>
+              <input id="set-panel" type="color" />
+            </label>
+            <label class="color-item">
+              <span>編輯器底色</span>
+              <input id="set-editor-bg" type="color" />
+            </label>
+            <label class="color-item">
+              <span>主要文字色</span>
+              <input id="set-text" type="color" />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>編輯器設定</h3>
+          <div class="editor-settings-list">
+            <label class="setting-row">
+              <span>程式碼字體大小：<strong id="set-font-size-val">14px</strong></span>
+              <input id="set-font-size" type="range" min="12" max="22" step="1" />
+            </label>
+            <label class="setting-row toggle-row">
+              <span>輸入 <code>{</code> 按 Enter 自動換行並補齊 <code>}</code></span>
+              <input id="set-auto-brace" type="checkbox" />
+            </label>
+            <label class="setting-row toggle-row">
+              <span>指標移至 <code>{</code> 或 <code>}</code> 時高亮配對括號</span>
+              <input id="set-match-brace" type="checkbox" />
+            </label>
+          </div>
+        </div>
       </div>
     </div>
   </div>

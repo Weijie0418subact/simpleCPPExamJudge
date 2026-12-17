@@ -51,7 +51,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  unsigned long long a;\n  while(cin>>a){\n    while(1){\n    \tif(a%2==0){\n    \t\ta/=2;\n    \t}\n    \telse{\n    \t\tcout<<a<<endl;\n    \t\tbreak;\n    \t}\n    }\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  unsigned long long a;\n  while(cin>>a){\n    while(1){\n    \tif(a%2==0){\n    \t\ta/=2;\n    \t}\n    \telse{\n    \t\tcout<<a<<endl;\n    \t\tbreak;\n    \t}\n    }\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P02",
@@ -104,7 +105,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<cmath>\n\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    if(s[0]=='-')cout<<s[1]<<endl;\n    else cout<<s[0]<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<cmath>\n\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    if(s[0]=='-')cout<<s[1]<<endl;\n    else cout<<s[0]<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P03",
@@ -158,7 +160,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<algorithm>\n#include<string>\n\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    if(s==\"0\") cout<<0<<endl;\n    else if(s[0]=='-'){\n    \n    cout<<\"-\";\n    s.erase(0,1);\n    reverse(s.begin(),s.end());\n    while(1){\n    \tif(s[0]!='0') break; \n    \telse s.erase(0,1);}\n    cout<<s<<endl;\n    \n    }\n    else {\n    reverse(s.begin(),s.end());\n      while(1){\n    \tif(s[0]!='0') break; \n    \telse s.erase(0,1);\n    }\n    cout<<s<<endl;\n    \t\n    }\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<algorithm>\n#include<string>\n\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    if(s==\"0\") cout<<0<<endl;\n    else if(s[0]=='-'){\n    \n    cout<<\"-\";\n    s.erase(0,1);\n    reverse(s.begin(),s.end());\n    while(1){\n    \tif(s[0]!='0') break; \n    \telse s.erase(0,1);}\n    cout<<s<<endl;\n    \n    }\n    else {\n    reverse(s.begin(),s.end());\n      while(1){\n    \tif(s[0]!='0') break; \n    \telse s.erase(0,1);\n    }\n    cout<<s<<endl;\n    \t\n    }\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P04",
@@ -212,7 +215,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  unsigned long long a=0,sum=1;\n  while(1){\n  \tcin>>a;\n    if(a==0)break;\n    else{\n    \tsum*=a;\n    }\n  }cout<<sum<<endl;\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  unsigned long long a=0,sum=1;\n  while(1){\n  \tcin>>a;\n    if(a==0)break;\n    else{\n    \tsum*=a;\n    }\n  }cout<<sum<<endl;\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P05",
@@ -266,7 +270,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(getline(cin,s)){\n    for(int i=0;i<s.length();i++){\n    \ts[i]=toupper(s[i]);\n    }\n    cout<<s<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(getline(cin,s)){\n    for(int i=0;i<s.length();i++){\n    \ts[i]=toupper(s[i]);\n    }\n    cout<<s<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P06",
@@ -320,7 +325,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(getline(cin,s)){\n  \tbool zt=0;\n    for(int i=0;i<s.length();i++){\n    \tif(s[i]=='<')zt=1;\n    \tif(s[i-1]=='>')zt=0;\n    \tif(zt==0)cout<<s[i];\n    }cout<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(getline(cin,s)){\n  \tbool zt=0;\n    for(int i=0;i<s.length();i++){\n    \tif(s[i]=='<')zt=1;\n    \tif(s[i-1]=='>')zt=0;\n    \tif(zt==0)cout<<s[i];\n    }cout<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P07",
@@ -373,7 +379,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    for(int i=0;i<s.size();i++){\n    \tif(s[i]=='@') break;\n    \telse cout<<s[i];\n    }cout<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    for(int i=0;i<s.size();i++){\n    \tif(s[i]=='@') break;\n    \telse cout<<s[i];\n    }cout<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P08",
@@ -427,7 +434,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<algorithm>\n#include<vector>\nusing namespace std;\nint main(){\n  vector<string> v(3);\n  while(cin>>v[0]>>v[1]>>v[2]){\n    sort(v.begin(),v.end());\n    cout<<v[0]<<\" \"<<v[1]<<\" \"<<v[2]<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<algorithm>\n#include<vector>\nusing namespace std;\nint main(){\n  vector<string> v(3);\n  while(cin>>v[0]>>v[1]>>v[2]){\n    sort(v.begin(),v.end());\n    cout<<v[0]<<\" \"<<v[1]<<\" \"<<v[2]<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P09",
@@ -480,7 +488,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\nusing namespace std;\n\n\nint main(){\n\t\n\tbool first=0;\n\tstring s=\"\";\n\tint a,b;\n\twhile(cin>>s>>a>>b){\n\t\tif(first!=1) first=1;\n\t\telse cout<<\"--------------------\\n\";\n\t\tcout<<s<<\"的中文成績為\"<<a<<endl;\n\t\tcout<<s<<\"的英文成績為\"<<b<<endl;\n\t\t\n\t\n}}\n"
+    "reference_code": "﻿#include<iostream>\nusing namespace std;\n\n\nint main(){\n\t\n\tbool first=0;\n\tstring s=\"\";\n\tint a,b;\n\twhile(cin>>s>>a>>b){\n\t\tif(first!=1) first=1;\n\t\telse cout<<\"--------------------\\n\";\n\t\tcout<<s<<\"的中文成績為\"<<a<<endl;\n\t\tcout<<s<<\"的英文成績為\"<<b<<endl;\n\t\t\n\t\n}}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P10",
@@ -534,7 +543,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\nusing namespace std;\n//正方形面積比較大兩個正方形面積一樣大正方形面積比較大\n\nint main(){\n\tstring name1,name2;\n\tint len1,len2;\n\twhile(cin>>name1>>len1){\n\tcin>>name2>>len2;\n\tif(len1==len2) cout<<\"兩個正方形面積一樣大\"<<endl;\n\telse if(len1>len2){\n\t\tcout<<\"正方形\"<<name1<<\" 面積比較大\"<<endl;\n\t}\n\telse cout<<\"正方形\"<<name2<<\" 面積比較大\"<<endl;}\n\treturn 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\nusing namespace std;\n//正方形面積比較大兩個正方形面積一樣大正方形面積比較大\n\nint main(){\n\tstring name1,name2;\n\tint len1,len2;\n\twhile(cin>>name1>>len1){\n\tcin>>name2>>len2;\n\tif(len1==len2) cout<<\"兩個正方形面積一樣大\"<<endl;\n\telse if(len1>len2){\n\t\tcout<<\"正方形\"<<name1<<\" 面積比較大\"<<endl;\n\t}\n\telse cout<<\"正方形\"<<name2<<\" 面積比較大\"<<endl;}\n\treturn 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P11",
@@ -588,7 +598,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<cstdlib>\nusing namespace std;\nint main(){\n  \n  int x,arr[301];\n  while(cin>>x){\n    srand(x);\n    int a=0,b=0,c=0,d=0,e=0,f=0;\n    for(int i=1;i<=300;i++){\n    \tarr[i]=rand()%6;\n    \tif(arr[i]%6==0){\n    \t\ta++;\n    \t}\n    \telse if(arr[i]%6==1){\n    \t\tb++;\n    \t}\n    \telse if(arr[i]%6==2){\n    \t\tc++;\n    \t}\n    \telse if(arr[i]%6==3){\n    \t\td++;\n    \t}\n    \telse if(arr[i]%6==4){\n    \t\te++;\n    \t}\n    \telse if(arr[i]%6==5){\n    \t\tf++;\n    \t}\n    }\n    cout<<a<<\" \"<<b<<\" \"<<c<<\" \"<<d<<\" \"<<e<<\" \"<<f<<endl;\n  }\n  return 0;\n}\n/*\n擲出點有次\n*/\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<cstdlib>\nusing namespace std;\nint main(){\n  \n  int x,arr[301];\n  while(cin>>x){\n    srand(x);\n    int a=0,b=0,c=0,d=0,e=0,f=0;\n    for(int i=1;i<=300;i++){\n    \tarr[i]=rand()%6;\n    \tif(arr[i]%6==0){\n    \t\ta++;\n    \t}\n    \telse if(arr[i]%6==1){\n    \t\tb++;\n    \t}\n    \telse if(arr[i]%6==2){\n    \t\tc++;\n    \t}\n    \telse if(arr[i]%6==3){\n    \t\td++;\n    \t}\n    \telse if(arr[i]%6==4){\n    \t\te++;\n    \t}\n    \telse if(arr[i]%6==5){\n    \t\tf++;\n    \t}\n    }\n    cout<<a<<\" \"<<b<<\" \"<<c<<\" \"<<d<<\" \"<<e<<\" \"<<f<<endl;\n  }\n  return 0;\n}\n/*\n擲出點有次\n*/\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P12",
@@ -642,7 +653,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\nusing namespace std;\nint main(){\n\tint upper=0,lower=0,digit=0;\n\tstring s;\n\twhile(cin>>s){\n\t\tfor(int i=0;i<s.length();i++){\n\t\tif('0'<=s[i]&&s[i]<='9'){\n\t\t\tdigit++;\n\t\t}\n\t\telse \tif('A'<=s[i]&&s[i]<='Z'){\n\t\t\tupper++;\n\t\t}\n\t\telse\tif('a'<=s[i]&&s[i]<='z'){\n\t\t\tlower++;\n\t\t}\n\t\t}\n\t\n\t\n\t}cout<<\"大寫字元有\"<<upper<<\"個\"<<endl;\n\tcout<<\"小寫字元有\"<<lower<<\"個\"<<endl;\n\tcout<<\"數字字元有\"<<digit<<\"個\"<<endl;\n\treturn 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\nusing namespace std;\nint main(){\n\tint upper=0,lower=0,digit=0;\n\tstring s;\n\twhile(cin>>s){\n\t\tfor(int i=0;i<s.length();i++){\n\t\tif('0'<=s[i]&&s[i]<='9'){\n\t\t\tdigit++;\n\t\t}\n\t\telse \tif('A'<=s[i]&&s[i]<='Z'){\n\t\t\tupper++;\n\t\t}\n\t\telse\tif('a'<=s[i]&&s[i]<='z'){\n\t\t\tlower++;\n\t\t}\n\t\t}\n\t\n\t\n\t}cout<<\"大寫字元有\"<<upper<<\"個\"<<endl;\n\tcout<<\"小寫字元有\"<<lower<<\"個\"<<endl;\n\tcout<<\"數字字元有\"<<digit<<\"個\"<<endl;\n\treturn 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P13",
@@ -696,7 +708,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<iomanip>\nusing namespace std;\nint main(){\n  double a,b;\n  while(cin>>a>>b){\n  \tdouble ans=b/(1.0-b)+(a*b)/((1.0-b)*(1.0-b));\n    cout<<fixed<<setprecision(4)<<ans<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<iomanip>\nusing namespace std;\nint main(){\n  double a,b;\n  while(cin>>a>>b){\n  \tdouble ans=b/(1.0-b)+(a*b)/((1.0-b)*(1.0-b));\n    cout<<fixed<<setprecision(4)<<ans<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P14",
@@ -750,7 +763,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  int n;\n  while(cin>>n){\n    for(int i=1;i<=n;i++){\n    \tfor(int j=1;j<=n;j++){\n    \t\tif((i*j)>15)cout<<uppercase<<hex<<i*j;\n    \t\telse cout<<0<<uppercase<<hex<<i*j;\n    \t\tif(j<n) cout<<\" \";\n    \t}if(i<=n) cout<<\"\\n\";\n    }\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  int n;\n  while(cin>>n){\n    for(int i=1;i<=n;i++){\n    \tfor(int j=1;j<=n;j++){\n    \t\tif((i*j)>15)cout<<uppercase<<hex<<i*j;\n    \t\telse cout<<0<<uppercase<<hex<<i*j;\n    \t\tif(j<n) cout<<\" \";\n    \t}if(i<=n) cout<<\"\\n\";\n    }\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P15",
@@ -804,7 +818,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\nusing namespace std;\nint main(){\n\tint a;bool h=0;\n\twhile(cin>>a){\n\t\tif(h)cout<<\"\\n\";\n\t\th=1;\n\t\t\tfor(int i=3;i<=a;i++){\n\t\t  if(a%i==0)cout<<\"正\"<<i<<\"多邊形\"<<endl;\n\t\t}\n\t} \n\treturn 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\nusing namespace std;\nint main(){\n\tint a;bool h=0;\n\twhile(cin>>a){\n\t\tif(h)cout<<\"\\n\";\n\t\th=1;\n\t\t\tfor(int i=3;i<=a;i++){\n\t\t  if(a%i==0)cout<<\"正\"<<i<<\"多邊形\"<<endl;\n\t\t}\n\t} \n\treturn 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P16",
@@ -858,7 +873,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\n#include<map>\n#include<algorithm>\nusing namespace std;\nint main(){\n  string c[5];\n  while(cin>>c[0]>>c[1]>>c[2]>>c[3]>>c[4]){\n    map<char,int> cnt;\n    int max_cnt=0;\n    for(int i=0;i<5;i++){\n    \tchar rank=c[i][1];\n    \tcnt[rank]++;\n    \tmax_cnt=max(max_cnt,cnt[rank]);\n    }\n    if(max_cnt==4){\n    \tcout<<\"鐵支\\n\";\n    }else if(max_cnt==3){\n    \tcout<<\"葫蘆或三條\\n\";\n    }\n    else if(max_cnt==2){\n    \tcout<<\"一對或兩對\\n\";\n    }else{\n    \t\n    \tcout<<\"都不是\\n\";\n    }\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\n#include<map>\n#include<algorithm>\nusing namespace std;\nint main(){\n  string c[5];\n  while(cin>>c[0]>>c[1]>>c[2]>>c[3]>>c[4]){\n    map<char,int> cnt;\n    int max_cnt=0;\n    for(int i=0;i<5;i++){\n    \tchar rank=c[i][1];\n    \tcnt[rank]++;\n    \tmax_cnt=max(max_cnt,cnt[rank]);\n    }\n    if(max_cnt==4){\n    \tcout<<\"鐵支\\n\";\n    }else if(max_cnt==3){\n    \tcout<<\"葫蘆或三條\\n\";\n    }\n    else if(max_cnt==2){\n    \tcout<<\"一對或兩對\\n\";\n    }else{\n    \t\n    \tcout<<\"都不是\\n\";\n    }\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P17",
@@ -912,7 +928,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  char a,b;int c;\n  while(cin>>a>>b>>c){\n    cout<<a<<\"的數值為\"<<c<<\"，平方為\"<<c*c<<endl;\n  }\n  return 0;\n}\n/*\n的數值為，平方為\n*/\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\nusing namespace std;\nint main(){\n  char a,b;int c;\n  while(cin>>a>>b>>c){\n    cout<<a<<\"的數值為\"<<c<<\"，平方為\"<<c*c<<endl;\n  }\n  return 0;\n}\n/*\n的數值為，平方為\n*/\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P18",
@@ -966,7 +983,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<cmath>\nusing namespace std;\nint main(){\n  int x;\n  while(cin>>x){\n    int mx=x,mn=x;\n    for(int i=1;i<100;i++){\n    \tcin>>x;\n    \tif(x>mx)mx=x;\n    \tif(x<mn)mn=x;\n    }cout<<\"Max=\"<<mx<<\" Min=\"<<mn<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<cmath>\nusing namespace std;\nint main(){\n  int x;\n  while(cin>>x){\n    int mx=x,mn=x;\n    for(int i=1;i<100;i++){\n    \tcin>>x;\n    \tif(x>mx)mx=x;\n    \tif(x<mn)mn=x;\n    }cout<<\"Max=\"<<mx<<\" Min=\"<<mn<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P19",
@@ -1020,7 +1038,8 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    for(int i=0;i<s.size();i++){\n    \tif((i+1)<s.size()) cout<<s[i]<<s[i+1];\n    \t//i+=1;\n    \tif((i+2)<s.size()) cout<<\" \";\n    }cout<<endl;\n  }\n  return 0;\n}\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\nusing namespace std;\nint main(){\n  string s;\n  while(cin>>s){\n    for(int i=0;i<s.size();i++){\n    \tif((i+1)<s.size()) cout<<s[i]<<s[i+1];\n    \t//i+=1;\n    \tif((i+2)<s.size()) cout<<\" \";\n    }cout<<endl;\n  }\n  return 0;\n}\n",
+    "unit": "CPC17.5-CCEB-1111"
   },
   {
     "id": "P20",
@@ -1074,6 +1093,1748 @@
         "is_sample": false
       }
     ],
-    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\n#include<algorithm>\nusing namespace std;\nint main(){\n  string s,d;\n  while(cin>>s){\n    d=s;\n    reverse(s.begin(),s.end());\n    if(s==d) cout<<d<<\"是回文\"<<endl;\n    else cout<<d<<\"不是回文\"<<endl;\n  }\n  return 0;\n}\n/*\n#include<iostream>\nusing namespace std;\nint main(){\n\t....不是回文\n\treturn 0;\n}\n*/\n"
+    "reference_code": "﻿#include<iostream>\n#include<ciso646>\n#include<string>\n#include<algorithm>\nusing namespace std;\nint main(){\n  string s,d;\n  while(cin>>s){\n    d=s;\n    reverse(s.begin(),s.end());\n    if(s==d) cout<<d<<\"是回文\"<<endl;\n    else cout<<d<<\"不是回文\"<<endl;\n  }\n  return 0;\n}\n/*\n#include<iostream>\nusing namespace std;\nint main(){\n\t....不是回文\n\treturn 0;\n}\n*/\n",
+    "unit": "CPC17.5-CCEB-1111"
+  },
+  {
+    "id": "130101A",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "立方計算",
+    "difficulty": "基礎",
+    "tags": [
+      "自訂函式",
+      "數學",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "請自訂一個名為 cube 的函式，接收一個整數 x，回傳其立方值（x^3）。\n連續輸入一個整數 x，呼叫該函式並輸出其結果。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 x（1 <= x <= 99）。",
+    "output_spec": "針對每筆測資輸出一行，為 x 的立方值。",
+    "note": "請自訂函式 cube(int x) 並於 main() 中呼叫。",
+    "samples": [
+      {
+        "input": "4\n5\n",
+        "output": "64\n125\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "4\n5\n",
+        "output": "64\n125\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n2\n3\n",
+        "output": "1\n8\n27\n",
+        "is_sample": false
+      },
+      {
+        "input": "10\n20\n30\n",
+        "output": "1000\n8000\n27000\n",
+        "is_sample": false
+      },
+      {
+        "input": "50\n75\n99\n",
+        "output": "125000\n421875\n970299\n",
+        "is_sample": false
+      },
+      {
+        "input": "7\n12\n25\n42\n",
+        "output": "343\n1728\n15625\n74088\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<ciso646>\nusing namespace std;\n\nlong long cube(int x) {\n  return 1LL * x * x * x;\n}\n\nint main() {\n  int x;\n  while (cin >> x) {\n    cout << cube(x) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130101B",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "矩形面積",
+    "difficulty": "基礎",
+    "tags": [
+      "自訂函式",
+      "數學",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "自訂函式 rect_area(int w, int h)，計算並回傳長方形面積。\n連續輸入寬 w 與長 h，輸出其面積。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 w 與 h（10 <= w, h <= 99）。",
+    "output_spec": "針對每筆測資輸出一行，為長方形面積 w * h。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 8\n6 7\n",
+        "output": "40\n42\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 8\n6 7\n",
+        "output": "40\n42\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 10\n12 15\n",
+        "output": "100\n180\n",
+        "is_sample": false
+      },
+      {
+        "input": "25 40\n33 21\n",
+        "output": "1000\n693\n",
+        "is_sample": false
+      },
+      {
+        "input": "99 99\n50 60\n",
+        "output": "9801\n3000\n",
+        "is_sample": false
+      },
+      {
+        "input": "11 22\n34 56\n78 90\n",
+        "output": "242\n1904\n7020\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint rect_area(int w, int h) {\n  return w * h;\n}\n\nint main() {\n  int w, h;\n  while (cin >> w >> h) {\n    cout << rect_area(w, h) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130201A",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "多載相加",
+    "difficulty": "基礎",
+    "tags": [
+      "函式多載",
+      "浮點數",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計兩個同名函式 add，一個接收兩個整數相加，另一個接收兩個浮點數相加。\n連續輸入標記字元 type（'i' 代表整數，'d' 代表浮點數），以及對應的兩數值，呼叫合適的 add 函式輸出結果。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入字元 type（'i' 或 'd'），接著輸入兩個對應型態的數值 x 與 y。",
+    "output_spec": "若 type 為 'i'，輸出整數和；若為 'd'，以四位小數（%.4f）輸出浮點數和。",
+    "note": "請使用函式多載 int add(int, int) 與 double add(double, double)。",
+    "samples": [
+      {
+        "input": "i 10 20\nd 3.5 2.1\n",
+        "output": "30\n5.6000\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "i 10 20\nd 3.5 2.1\n",
+        "output": "30\n5.6000\n",
+        "is_sample": true
+      },
+      {
+        "input": "i 15 25\ni 99 11\n",
+        "output": "40\n110\n",
+        "is_sample": false
+      },
+      {
+        "input": "d 10.25 20.75\nd 12.34 56.78\n",
+        "output": "31.0000\n69.1200\n",
+        "is_sample": false
+      },
+      {
+        "input": "i 42 58\nd 99.99 10.01\ni 10 90\n",
+        "output": "100\n110.0000\n100\n",
+        "is_sample": false
+      },
+      {
+        "input": "d 33.33 66.67\ni 77 88\nd 11.11 22.22\n",
+        "output": "100.0000\n165\n33.3300\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<cstdio>\nusing namespace std;\n\nint add(int a, int b) {\n  return a + b;\n}\n\ndouble add(double a, double b) {\n  return a + b;\n}\n\nint main() {\n  char type;\n  while (cin >> type) {\n    if (type == 'i') {\n      int x, y;\n      cin >> x >> y;\n      printf(\"%d\\n\", add(x, y));\n    } else if (type == 'd') {\n      double x, y;\n      cin >> x >> y;\n      printf(\"%.4f\\n\", add(x, y));\n    }\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130201B",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "多載乘方",
+    "difficulty": "基礎",
+    "tags": [
+      "函式多載",
+      "數學",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計多載函式 power(int base) 回傳其平方（b^2），以及 power(int base, int exp) 回傳其 b^e 次方。\n連續輸入 b 與 e，於同一行輸出 power(b) 與 power(b, e)（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 b 與 e（1 <= b, e <= 9）。",
+    "output_spec": "針對每筆測資輸出一行，包含 power(b) 與 power(b, e)，以一個空格隔開。",
+    "note": "",
+    "samples": [
+      {
+        "input": "3 4\n2 5\n",
+        "output": "9 81\n4 32\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "3 4\n2 5\n",
+        "output": "9 81\n4 32\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 9\n5 1\n",
+        "output": "1 1\n25 5\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 3\n6 2\n",
+        "output": "16 64\n36 36\n",
+        "is_sample": false
+      },
+      {
+        "input": "9 9\n8 5\n",
+        "output": "81 387420489\n64 32768\n",
+        "is_sample": false
+      },
+      {
+        "input": "2 8\n7 4\n3 7\n",
+        "output": "4 256\n49 2401\n9 2187\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nlong long power(int base) {\n  return 1LL * base * base;\n}\n\nlong long power(int base, int exp) {\n  long long res = 1;\n  for (int i = 0; i < exp; i++) res *= base;\n  return res;\n}\n\nint main() {\n  int b, e;\n  while (cin >> b >> e) {\n    cout << power(b) << \" \" << power(b, e) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130301A",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "加倍試驗",
+    "difficulty": "基礎",
+    "tags": [
+      "傳值呼叫",
+      "自訂函式",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計一個函式 try_double(int a)，在函式內將 a 乘以 2 並印出函式內的 a。\n在 main() 中連續輸入整數 num，呼叫 try_double(num) 後再印出 main() 中的 num（以空格隔開），驗證原變數未受影響。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 num（1000 <= num <= 9999）。",
+    "output_spec": "針對每筆測資輸出一行，依序為加倍後的值與原本的 num，以空格隔開。",
+    "note": "本題示範傳值呼叫（Call by Value）不會改變原變數。",
+    "samples": [
+      {
+        "input": "10\n25\n",
+        "output": "20 10\n50 25\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "10\n25\n",
+        "output": "20 10\n50 25\n",
+        "is_sample": true
+      },
+      {
+        "input": "1000\n2000\n",
+        "output": "2000 1000\n4000 2000\n",
+        "is_sample": false
+      },
+      {
+        "input": "1234\n5678\n",
+        "output": "2468 1234\n11356 5678\n",
+        "is_sample": false
+      },
+      {
+        "input": "9999\n4321\n",
+        "output": "19998 9999\n8642 4321\n",
+        "is_sample": false
+      },
+      {
+        "input": "1500\n3333\n7777\n",
+        "output": "3000 1500\n6666 3333\n15554 7777\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid try_double(int a) {\n  a *= 2;\n  cout << a << \" \";\n}\n\nint main() {\n  int num;\n  while (cin >> num) {\n    try_double(num);\n    cout << num << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130301B",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "無效交換",
+    "difficulty": "基礎",
+    "tags": [
+      "傳值呼叫",
+      "自訂函式",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "觀察傳值呼叫的特性，撰寫一個嘗試交換兩數的函式 bad_swap(int a, int b)。\n在 main() 中連續輸入兩數 x 與 y，呼叫 bad_swap(x, y) 後印出 x 與 y，驗證兩數並未被交換。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 x 與 y（100 <= x, y <= 999）。",
+    "output_spec": "針對每筆測資輸出一行，輸出未被交換的 x 與 y（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "3 7\n10 20\n",
+        "output": "3 7\n10 20\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "3 7\n10 20\n",
+        "output": "3 7\n10 20\n",
+        "is_sample": true
+      },
+      {
+        "input": "100 200\n300 400\n",
+        "output": "100 200\n300 400\n",
+        "is_sample": false
+      },
+      {
+        "input": "555 666\n123 456\n",
+        "output": "555 666\n123 456\n",
+        "is_sample": false
+      },
+      {
+        "input": "999 101\n888 222\n",
+        "output": "999 101\n888 222\n",
+        "is_sample": false
+      },
+      {
+        "input": "111 999\n234 567\n890 123\n",
+        "output": "111 999\n234 567\n890 123\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid bad_swap(int a, int b) {\n  int t = a;\n  a = b;\n  b = t;\n}\n\nint main() {\n  int x, y;\n  while (cin >> x >> y) {\n    bad_swap(x, y);\n    cout << x << \" \" << y << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130401A",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "正宗交換",
+    "difficulty": "基礎",
+    "tags": [
+      "傳參考呼叫",
+      "自訂函式",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "利用傳身呼叫 void real_swap(int &a, int &b)，撰寫能夠真正交換兩變數數值的函式。\n連續輸入兩整數 x 與 y，呼叫該函式後輸出交換後的 x 與 y。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 x 與 y（10 <= x, y <= 99）。",
+    "output_spec": "針對每筆測資輸出一行，輸出交換後的 x 與 y（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "15 99\n30 70\n",
+        "output": "99 15\n70 30\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "15 99\n30 70\n",
+        "output": "99 15\n70 30\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 20\n30 40\n",
+        "output": "20 10\n40 30\n",
+        "is_sample": false
+      },
+      {
+        "input": "55 55\n12 34\n",
+        "output": "55 55\n34 12\n",
+        "is_sample": false
+      },
+      {
+        "input": "99 10\n87 65\n",
+        "output": "10 99\n65 87\n",
+        "is_sample": false
+      },
+      {
+        "input": "11 22\n33 44\n55 66\n",
+        "output": "22 11\n44 33\n66 55\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid real_swap(int &a, int &b) {\n  int t = a;\n  a = b;\n  b = t;\n}\n\nint main() {\n  int x, y;\n  while (cin >> x >> y) {\n    real_swap(x, y);\n    cout << x << \" \" << y << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130401B",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "變數歸零",
+    "difficulty": "基礎",
+    "tags": [
+      "傳參考呼叫",
+      "自訂函式",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計函式 void reset_zero(int &val)，將傳入的變數內容強制歸零。\n在 main() 中連續輸入整數 n，呼叫該函式後輸出其值。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 n（-999 <= n <= 999）。",
+    "output_spec": "針對每筆測資輸出一行 0。",
+    "note": "",
+    "samples": [
+      {
+        "input": "12345\n-999\n",
+        "output": "0\n0\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "12345\n-999\n",
+        "output": "0\n0\n",
+        "is_sample": true
+      },
+      {
+        "input": "0\n1\n-1\n",
+        "output": "0\n0\n0\n",
+        "is_sample": false
+      },
+      {
+        "input": "500\n-500\n",
+        "output": "0\n0\n",
+        "is_sample": false
+      },
+      {
+        "input": "999\n-123\n456\n",
+        "output": "0\n0\n0\n",
+        "is_sample": false
+      },
+      {
+        "input": "42\n-88\n777\n-10\n",
+        "output": "0\n0\n0\n0\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid reset_zero(int &val) {\n  val = 0;\n}\n\nint main() {\n  int n;\n  while (cin >> n) {\n    reset_zero(n);\n    cout << n << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130501A",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "指標加倍",
+    "difficulty": "基礎",
+    "tags": [
+      "指標",
+      "傳址呼叫",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計一個函式 void ptr_double(int *p)，透過指標將目標變數的數值乘以 2。\n在 main() 中連續輸入整數 n，呼叫 ptr_double(&n) 後輸出 n 的數值。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 n（100 <= n <= 999）。",
+    "output_spec": "針對每筆測資輸出一行，為加倍後的 n。",
+    "note": "",
+    "samples": [
+      {
+        "input": "25\n18\n",
+        "output": "50\n36\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "25\n18\n",
+        "output": "50\n36\n",
+        "is_sample": true
+      },
+      {
+        "input": "100\n200\n",
+        "output": "200\n400\n",
+        "is_sample": false
+      },
+      {
+        "input": "123\n456\n",
+        "output": "246\n912\n",
+        "is_sample": false
+      },
+      {
+        "input": "999\n500\n",
+        "output": "1998\n1000\n",
+        "is_sample": false
+      },
+      {
+        "input": "111\n333\n777\n",
+        "output": "222\n666\n1554\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid ptr_double(int *p) {\n  *p *= 2;\n}\n\nint main() {\n  int n;\n  while (cin >> n) {\n    ptr_double(&n);\n    cout << n << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130501B",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "指標交換",
+    "difficulty": "基礎",
+    "tags": [
+      "指標",
+      "傳址呼叫",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "利用傳址呼叫 void ptr_swap(int *a, int *b) 實作兩數交換。\n連續輸入整數 x 與 y，呼叫該函式後輸出結果。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 x 與 y（10 <= x, y <= 99）。",
+    "output_spec": "針對每筆測資輸出一行，輸出交換後的 x 與 y（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "100 200\n5 9\n",
+        "output": "200 100\n9 5\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "100 200\n5 9\n",
+        "output": "200 100\n9 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 20\n30 40\n",
+        "output": "20 10\n40 30\n",
+        "is_sample": false
+      },
+      {
+        "input": "88 88\n12 98\n",
+        "output": "88 88\n98 12\n",
+        "is_sample": false
+      },
+      {
+        "input": "99 11\n45 54\n",
+        "output": "11 99\n54 45\n",
+        "is_sample": false
+      },
+      {
+        "input": "21 32\n43 54\n65 76\n",
+        "output": "32 21\n54 43\n76 65\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid ptr_swap(int *a, int *b) {\n  int t = *a;\n  *a = *b;\n  *b = t;\n}\n\nint main() {\n  int x, y;\n  while (cin >> x >> y) {\n    ptr_swap(&x, &y);\n    cout << x << \" \" << y << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130601A",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "最大數值",
+    "difficulty": "基礎",
+    "tags": [
+      "自訂函式",
+      "回傳值",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "自訂一個回值函式 int get_max(int a, int b)，回傳兩整數中較大者。\n連續輸入兩整數 x 與 y，輸出較大之數值。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 x 與 y（10 <= x, y <= 99）。",
+    "output_spec": "針對每筆測資輸出一行，為兩者較大之整數。",
+    "note": "",
+    "samples": [
+      {
+        "input": "45 78\n90 12\n",
+        "output": "78\n90\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "45 78\n90 12\n",
+        "output": "78\n90\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 10\n20 19\n",
+        "output": "10\n20\n",
+        "is_sample": false
+      },
+      {
+        "input": "55 99\n99 55\n",
+        "output": "99\n99\n",
+        "is_sample": false
+      },
+      {
+        "input": "12 34\n56 78\n",
+        "output": "34\n78\n",
+        "is_sample": false
+      },
+      {
+        "input": "91 19\n44 44\n23 87\n",
+        "output": "91\n44\n87\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint get_max(int a, int b) {\n  return (a > b) ? a : b;\n}\n\nint main() {\n  int x, y;\n  while (cin >> x >> y) {\n    int max_val = get_max(x, y);\n    cout << max_val << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130601B",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "階乘計算",
+    "difficulty": "基礎",
+    "tags": [
+      "自訂函式",
+      "數學",
+      "迴圈",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計回值函式 long long factorial(int n)，計算並回傳 n!（階乘，即 1 * 2 * ... * n）。\n連續輸入整數 n（1 <= n <= 15），輸出其階乘值。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 n（1 <= n <= 15）。",
+    "output_spec": "針對每筆測資輸出一行，為 n! 的值。",
+    "note": "請使用 long long 避免 13! 以上溢位。",
+    "samples": [
+      {
+        "input": "5\n6\n",
+        "output": "120\n720\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5\n6\n",
+        "output": "120\n720\n",
+        "is_sample": true
+      },
+      {
+        "input": "1\n2\n3\n",
+        "output": "1\n2\n6\n",
+        "is_sample": false
+      },
+      {
+        "input": "10\n12\n",
+        "output": "3628800\n479001600\n",
+        "is_sample": false
+      },
+      {
+        "input": "13\n14\n15\n",
+        "output": "6227020800\n87178291200\n1307674368000\n",
+        "is_sample": false
+      },
+      {
+        "input": "4\n7\n9\n11\n",
+        "output": "24\n5040\n362880\n39916800\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n  long long res = 1;\n  for (int i = 2; i <= n; i++) res *= i;\n  return res;\n}\n\nint main() {\n  int n;\n  while (cin >> n) {\n    cout << factorial(n) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130701A",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "大者加倍",
+    "difficulty": "中等",
+    "tags": [
+      "回傳參考",
+      "自訂函式",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計一個回身函式 int& get_larger(int &a, int &b)，回傳兩者中較大變數的參考。\n在 main() 中連續輸入兩整數 x 與 y，呼叫 get_larger(x, y) *= 2;，輸出修改後的 x 與 y。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 x 與 y（10 <= x, y <= 99）。",
+    "output_spec": "針對每筆測資輸出一行，輸出修改後的 x 與 y（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "20 50\n60 15\n",
+        "output": "20 100\n120 15\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "20 50\n60 15\n",
+        "output": "20 100\n120 15\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 20\n30 15\n",
+        "output": "10 40\n60 15\n",
+        "is_sample": false
+      },
+      {
+        "input": "99 10\n10 99\n",
+        "output": "198 10\n10 198\n",
+        "is_sample": false
+      },
+      {
+        "input": "45 46\n78 77\n",
+        "output": "45 92\n156 77\n",
+        "is_sample": false
+      },
+      {
+        "input": "12 34\n56 12\n88 99\n",
+        "output": "12 68\n112 12\n88 198\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint& get_larger(int &a, int &b) {\n  return (a > b) ? a : b;\n}\n\nint main() {\n  int x, y;\n  while (cin >> x >> y) {\n    get_larger(x, y) *= 2;\n    cout << x << \" \" << y << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "130701B",
+    "unit": "CPC13-自訂函數，傳情銘心",
+    "source_file": "CPC13",
+    "title": "陣列別名",
+    "difficulty": "中等",
+    "tags": [
+      "回傳參考",
+      "陣列",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "設計回身函式 int& at(int arr[], int idx) 回傳陣列第 idx 項的參考。\n連續輸入索引 idx（0~2）與新數值 val，在每次迭代中宣告初始陣列 arr[3] = {10, 20, 30}，透過 at(arr, idx) = val; 修改後輸出整個陣列（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入索引 idx（0 <= idx <= 2）與整數 val（10 <= val <= 99）。",
+    "output_spec": "針對每筆測資輸出一行，輸出修改後的 arr[0] arr[1] arr[2]（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "1 99\n0 77\n",
+        "output": "10 99 30\n77 20 30\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "1 99\n0 77\n",
+        "output": "10 99 30\n77 20 30\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 55\n0 11\n",
+        "output": "10 20 55\n11 20 30\n",
+        "is_sample": false
+      },
+      {
+        "input": "1 42\n2 88\n",
+        "output": "10 42 30\n10 20 88\n",
+        "is_sample": false
+      },
+      {
+        "input": "0 99\n1 99\n2 99\n",
+        "output": "99 20 30\n10 99 30\n10 20 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "2 10\n1 20\n0 30\n",
+        "output": "10 20 10\n10 20 30\n30 20 30\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint& at(int arr[], int idx) {\n  return arr[idx];\n}\n\nint main() {\n  int idx, val;\n  while (cin >> idx >> val) {\n    int arr[3] = {10, 20, 30};\n    at(arr, idx) = val;\n    cout << arr[0] << \" \" << arr[1] << \" \" << arr[2] << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140101A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "尾端增刪",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "push_back",
+      "pop_back",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數，依序使用 push_back 存入 vector 中。\n隨後移除最後一個元素（pop_back），並輸出剩餘的元素個數、首元素與尾元素（以空格隔開）。保證 n >= 2。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n（n >= 2），接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，依序輸出剩餘個數、首元素、尾元素（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "4 15 28 33 49\n3 10 20 30\n",
+        "output": "3 15 33\n2 10 20\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "4 15 28 33 49\n3 10 20 30\n",
+        "output": "3 15 33\n2 10 20\n",
+        "is_sample": true
+      },
+      {
+        "input": "2 11 22\n5 10 20 30 40 50\n",
+        "output": "1 11 11\n4 10 40\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 99 88 77 66 55 44\n",
+        "output": "5 99 55\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 12 34 56 78\n3 90 80 70\n",
+        "output": "3 12 56\n2 90 80\n",
+        "is_sample": false
+      },
+      {
+        "input": "7 11 22 33 44 55 66 77\n",
+        "output": "6 11 66\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v;\n    for (int i = 0; i < n; i++) {\n      int x;\n      cin >> x;\n      v.push_back(x);\n    }\n    v.pop_back();\n    cout << v.size() << \" \" << v.front() << \" \" << v.back() << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140101B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "首尾相加",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n（n >= 1）與 n 個整數存入 vector 中。\n請輸出該向量的第一個元素與最後一個元素的總和。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n（n >= 1），接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，為首元素與尾元素之和。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 10 20 30 40 50\n3 7 8 9\n",
+        "output": "60\n16\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 10 20 30 40 50\n3 7 8 9\n",
+        "output": "60\n16\n",
+        "is_sample": true
+      },
+      {
+        "input": "1 42\n2 15 25\n",
+        "output": "84\n40\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 11 22 33 44\n",
+        "output": "55\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 99 10 20 30 40 99\n",
+        "output": "198\n",
+        "is_sample": false
+      },
+      {
+        "input": "3 12 34 56\n5 10 11 12 13 90\n",
+        "output": "68\n100\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    cout << v.front() + v.back() << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140102A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "插隊刪除",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "insert",
+      "erase",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入 4 個整數存入向量 v，依序執行以下三項操作後，由前而後輸出向量內的所有元素（以空格隔開）：\n1. 將索引 1 的元素修改為 99。\n2. 在索引 2 的位置插入新元素 77。\n3. 刪除索引 0 的元素。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入 4 個整數。",
+    "output_spec": "針對每筆測資輸出一行，輸出操作後的 4 個整數（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "10 20 30 40\n1 2 3 4\n",
+        "output": "99 77 30 40\n99 77 3 4\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "10 20 30 40\n1 2 3 4\n",
+        "output": "99 77 30 40\n99 77 3 4\n",
+        "is_sample": true
+      },
+      {
+        "input": "11 22 33 44\n55 66 77 88\n",
+        "output": "99 77 33 44\n99 77 77 88\n",
+        "is_sample": false
+      },
+      {
+        "input": "99 98 97 96\n",
+        "output": "99 77 97 96\n",
+        "is_sample": false
+      },
+      {
+        "input": "12 34 56 78\n87 65 43 21\n",
+        "output": "99 77 56 78\n99 77 43 21\n",
+        "is_sample": false
+      },
+      {
+        "input": "10 10 10 10\n",
+        "output": "99 77 10 10\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int a, b, c, d;\n  while (cin >> a >> b >> c >> d) {\n    vector<int> v = {a, b, c, d};\n    v[1] = 99;\n    v.insert(v.begin() + 2, 77);\n    v.erase(v.begin());\n    for (int i = 0; i < (int)v.size(); i++) {\n      cout << v[i] << (i + 1 == (int)v.size() ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140102B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "定點置換",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數存入向量，接著輸入索引 idx 與新數值 val，請將索引 idx 處的元素修改為 val 後，依序輸出全部元素（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入 n、n 個整數、索引 idx（0 <= idx < n）與整數 val。",
+    "output_spec": "針對每筆測資輸出一行，輸出修改後的全部元素（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "4 5 10 15 20 2 88\n3 1 2 3 0 99\n",
+        "output": "5 10 88 20\n99 2 3\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "4 5 10 15 20 2 88\n3 1 2 3 0 99\n",
+        "output": "5 10 88 20\n99 2 3\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 10 20 30 40 50 4 99\n",
+        "output": "10 20 30 40 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "3 11 22 33 1 77\n4 90 80 70 60 0 10\n",
+        "output": "11 77 33\n10 80 70 60\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 12 23 34 45 56 67 3 89\n",
+        "output": "12 23 34 89 56 67\n",
+        "is_sample": false
+      },
+      {
+        "input": "3 50 60 70 2 15\n",
+        "output": "50 60 15\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    int idx, val;\n    cin >> idx >> val;\n    v[idx] = val;\n    for (int i = 0; i < n; i++) {\n      cout << v[i] << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140201A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "加分調整",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "範圍for",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 位同學的原始成績存入 vector。\n請使用 for (int &x : v) 將每位同學的成績一律加 5 分（若加分後超過 100 分則以 100 分計），最後使用 for (int x : v) 輸出調整後的成績（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n，接著輸入 n 個整數成績。",
+    "output_spec": "針對每筆測資輸出一行，輸出調整後的成績（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "4 58 75 98 82\n3 96 60 85\n",
+        "output": "63 80 100 87\n100 65 90\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "4 58 75 98 82\n3 96 60 85\n",
+        "output": "63 80 100 87\n100 65 90\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 95 96 97 98 99\n",
+        "output": "100 100 100 100 100\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 10 20 30 40 50\n",
+        "output": "15 25 35 45 55\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 55 60 95 100 88 94\n",
+        "output": "60 65 100 100 93 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 12 99 45 96 70\n",
+        "output": "17 100 50 100 75\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    for (int &x : v) {\n      x += 5;\n      if (x > 100) x = 100;\n    }\n    for (int i = 0; i < n; i++) {\n      cout << v[i] << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140201B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "偶數加倍",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "條件判斷",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數存入 vector。\n請走訪整個容器，若元素為偶數則將其數值乘以 2，若為奇數則保持不變，最後依序輸出所有元素（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n，接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，輸出處理後的全部元素（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 3 4 7 10 12\n3 2 5 8\n",
+        "output": "3 8 7 20 24\n4 5 16\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 3 4 7 10 12\n3 2 5 8\n",
+        "output": "3 8 7 20 24\n4 5 16\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 11 13 15 17 19\n",
+        "output": "11 13 15 17 19\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 10 20 30 40 50\n",
+        "output": "20 40 60 80 100\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 12 15 18 21 24 27\n",
+        "output": "24 15 36 21 48 27\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 98 99 50 51 22\n",
+        "output": "196 99 100 51 44\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    for (int &x : v) {\n      if (x % 2 == 0) x *= 2;\n    }\n    for (int i = 0; i < n; i++) {\n      cout << v[i] << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140202A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "迭代逆印",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "迭代器",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數存入 vector。\n請使用反向迭代器 rbegin() 與 rend()，由後往前逆序輸出所有元素（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n，接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，由後往前輸出所有元素（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "4 11 22 33 44\n3 5 10 15\n",
+        "output": "44 33 22 11\n15 10 5\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "4 11 22 33 44\n3 5 10 15\n",
+        "output": "44 33 22 11\n15 10 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 10 20 30\n5 99 88 77 66 55\n",
+        "output": "30 20 10\n55 66 77 88 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 12 34 56 78 90 11\n",
+        "output": "11 90 78 56 34 12\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 15 25 35 45\n",
+        "output": "45 35 25 15\n",
+        "is_sample": false
+      },
+      {
+        "input": "7 10 20 30 40 50 60 70\n",
+        "output": "70 60 50 40 30 20 10\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    for (auto it = v.rbegin(); it != v.rend(); ++it) {\n      if (it != v.rbegin()) cout << \" \";\n      cout << *it;\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140202B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "相鄰差值",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "迴圈",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n（n >= 2）與 n 個整數存入 vector。\n請利用索引走訪計算相鄰兩數的後項減前項差值（即 v[i] - v[i-1]），並依序輸出這 n-1 個差值（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n（n >= 2），接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，輸出 n-1 個相鄰差值（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 10 15 12 20 25\n3 100 90 95\n",
+        "output": "5 -3 8 5\n-10 5\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 10 15 12 20 25\n3 100 90 95\n",
+        "output": "5 -3 8 5\n-10 5\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 10 20 30\n4 50 40 30 20\n",
+        "output": "10 10\n-10 -10 -10\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 11 11 11 11 11\n",
+        "output": "0 0 0 0\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 10 99 10 99 10 99\n",
+        "output": "89 -89 89 -89 89\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 25 10 45 30\n",
+        "output": "-15 35 -15\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    for (int i = 1; i < n; i++) {\n      cout << (v[i] - v[i - 1]) << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140301A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "統計排序",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "sort",
+      "統計",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數存入 vector。\n請先輸出這批數字的「最小值、最大值、總和」（以空格隔開），接著將數字由小到大排序後於下一行輸出（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n，接著輸入 n 個整數。",
+    "output_spec": "每筆測資輸出兩行：第一行為「最小值 最大值 總和」，第二行為由小到大排序後的數列。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 40 10 50 20 30\n3 9 2 5\n",
+        "output": "10 50 150\n10 20 30 40 50\n2 9 16\n2 5 9\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 40 10 50 20 30\n3 9 2 5\n",
+        "output": "10 50 150\n10 20 30 40 50\n2 9 16\n2 5 9\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 99 10 50\n",
+        "output": "10 99 159\n10 50 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 33 11 55 22 44 66\n",
+        "output": "11 66 231\n11 22 33 44 55 66\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 70 70 70 70\n",
+        "output": "70 70 280\n70 70 70 70\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 88 12 45 67 23\n",
+        "output": "12 88 235\n12 23 45 67 88\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\n#include<algorithm>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    long long sum = 0;\n    for (int &x : v) {\n      cin >> x;\n      sum += x;\n    }\n    sort(v.begin(), v.end());\n    cout << v.front() << \" \" << v.back() << \" \" << sum << endl;\n    for (int i = 0; i < n; i++) {\n      cout << v[i] << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140301B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "去極總和",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "sort",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "跳水比賽計分時，會先將 n（n >= 3）個評審分數由小到大排序，去掉一個最低分與一個最高分後，計算剩餘 n-2 個分數的總和。\n請連續輸入 n 與 n 個整數，輸出排序後去頭去尾的總和。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n（n >= 3），接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，為去掉一個最小值與一個最大值後的總和。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 8 9 6 10 7\n4 10 20 30 40\n",
+        "output": "24\n50\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 8 9 6 10 7\n4 10 20 30 40\n",
+        "output": "24\n50\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 10 50 90\n",
+        "output": "50\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 50 50 50 50 50\n",
+        "output": "150\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 12 98 34 76 56 45\n",
+        "output": "211\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 99 10 99 10\n",
+        "output": "109\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\n#include<algorithm>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    sort(v.begin(), v.end());\n    long long sum = 0;\n    for (int i = 1; i < n - 1; i++) sum += v[i];\n    cout << sum << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140302A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "搜尋過濾",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "搜尋",
+      "過濾",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數存入向量，再輸入一個欲尋找的目標值 target。\n請輸出 target 首次出現的索引位置（若不存在請輸出 -1）。\n再請過濾掉所有小於 60 的數字，僅依序輸出大於等於 60 的及格數字（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入 n、n 個整數與目標值 target。",
+    "output_spec": "針對每筆測資輸出一行，先輸出索引位置，再依序輸出所有 >= 60 的數字（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "6 45 72 58 88 72 95 72\n4 50 65 40 80 99\n",
+        "output": "1 72 88 72 95\n-1 65 80\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "6 45 72 58 88 72 95 72\n4 50 65 40 80 99\n",
+        "output": "1 72 88 72 95\n-1 65 80\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 10 20 30 40 30\n",
+        "output": "2\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 60 70 80 90 60 60\n",
+        "output": "0 60 70 80 90 60\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 59 60 61 58 62 99\n",
+        "output": "-1 60 61 62\n",
+        "is_sample": false
+      },
+      {
+        "input": "3 85 45 75 75\n",
+        "output": "2 85 75\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    int target;\n    cin >> target;\n    int pos = -1;\n    for (int i = 0; i < n; i++) {\n      if (v[i] == target) {\n        pos = i;\n        break;\n      }\n    }\n    cout << pos;\n    for (int x : v) {\n      if (x >= 60) cout << \" \" << x;\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140302B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "目標計數",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "count",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數存入向量，接著輸入一個整數 k。\n請利用 count 泛函統計 k 在向量中出現的次數並輸出。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入 n、n 個整數與目標值 k。",
+    "output_spec": "針對每筆測資輸出一行，為 k 出現的次數。",
+    "note": "",
+    "samples": [
+      {
+        "input": "7 3 5 2 3 8 3 9 3\n4 1 2 1 2 2\n",
+        "output": "3\n2\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "7 3 5 2 3 8 3 9 3\n4 1 2 1 2 2\n",
+        "output": "3\n2\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 10 20 30 40 50 99\n",
+        "output": "0\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 77 77 77 77 77 77 77\n",
+        "output": "6\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 12 34 12 56 12 12\n",
+        "output": "3\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 11 22 33 44 44\n",
+        "output": "1\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\n#include<algorithm>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    int k;\n    cin >> k;\n    cout << count(v.begin(), v.end(), k) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140401A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "容量倍增",
+    "difficulty": "中等",
+    "tags": [
+      "vector",
+      "capacity",
+      "reserve",
+      "MSVC"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n，宣告空的 vector<int> a，將 1 到 n 依序 push_back 進入向量。\n並且在每次 push_back 後印出 size() 與 capacity()，格式為 (size,capacity)。\n結束後呼叫 reserve(100)，然後印出 size() 與 capacity()。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個正整數 n（3 <= n <= 30）。",
+    "output_spec": "針對每筆測資輸出一行，連續印出每次 push_back 與最後 reserve(100) 後的 (size,capacity)。",
+    "note": "本題標準測資以 MSVC (cl.exe) 的 vector 1.5 倍擴容策略為準，請選擇 MSVC 編譯器批改。",
+    "samples": [
+      {
+        "input": "10\n5\n",
+        "output": "(1,1)(2,2)(3,3)(4,4)(5,6)(6,6)(7,9)(8,9)(9,9)(10,13)(10,100)\n(1,1)(2,2)(3,3)(4,4)(5,6)(5,100)\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "10\n5\n",
+        "output": "(1,1)(2,2)(3,3)(4,4)(5,6)(6,6)(7,9)(8,9)(9,9)(10,13)(10,100)\n(1,1)(2,2)(3,3)(4,4)(5,6)(5,100)\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n4\n",
+        "output": "(1,1)(2,2)(3,3)(3,100)\n(1,1)(2,2)(3,3)(4,4)(4,100)\n",
+        "is_sample": false
+      },
+      {
+        "input": "8\n12\n",
+        "output": "(1,1)(2,2)(3,3)(4,4)(5,6)(6,6)(7,9)(8,9)(8,100)\n(1,1)(2,2)(3,3)(4,4)(5,6)(6,6)(7,9)(8,9)(9,9)(10,13)(11,13)(12,13)(12,100)\n",
+        "is_sample": false
+      },
+      {
+        "input": "15\n",
+        "output": "(1,1)(2,2)(3,3)(4,4)(5,6)(6,6)(7,9)(8,9)(9,9)(10,13)(11,13)(12,13)(13,13)(14,19)(15,19)(15,100)\n",
+        "is_sample": false
+      },
+      {
+        "input": "20\n",
+        "output": "(1,1)(2,2)(3,3)(4,4)(5,6)(6,6)(7,9)(8,9)(9,9)(10,13)(11,13)(12,13)(13,13)(14,19)(15,19)(16,19)(17,19)(18,19)(19,19)(20,28)(20,100)\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> a;\n    for (int i = 1; i <= n; i++) {\n      a.push_back(i);\n      cout << \"(\" << a.size() << \",\" << a.capacity() << \")\";\n    }\n    a.reserve(100);\n    cout << \"(\" << a.size() << \",\" << a.capacity() << \")\" << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140401B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "預留加速",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "reserve",
+      "capacity",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n，請先建立空向量並呼叫 v.reserve(n) 預留空間，接著依序將 1, 2, ..., n 推入向量中，每次推入時，請印出 size() 與 capacity()，格式為 (size,capacity)。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個正整數 n（3 <= n <= 50）。",
+    "output_spec": "針對每筆測資輸出一行，連續印出每次 push_back 後的 (size,capacity)。",
+    "note": "",
+    "samples": [
+      {
+        "input": "25\n50\n",
+        "output": "(1,25)(2,25)(3,25)(4,25)(5,25)(6,25)(7,25)(8,25)(9,25)(10,25)(11,25)(12,25)(13,25)(14,25)(15,25)(16,25)(17,25)(18,25)(19,25)(20,25)(21,25)(22,25)(23,25)(24,25)(25,25)\n(1,50)(2,50)(3,50)(4,50)(5,50)(6,50)(7,50)(8,50)(9,50)(10,50)(11,50)(12,50)(13,50)(14,50)(15,50)(16,50)(17,50)(18,50)(19,50)(20,50)(21,50)(22,50)(23,50)(24,50)(25,50)(26,50)(27,50)(28,50)(29,50)(30,50)(31,50)(32,50)(33,50)(34,50)(35,50)(36,50)(37,50)(38,50)(39,50)(40,50)(41,50)(42,50)(43,50)(44,50)(45,50)(46,50)(47,50)(48,50)(49,50)(50,50)\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "25\n50\n",
+        "output": "(1,25)(2,25)(3,25)(4,25)(5,25)(6,25)(7,25)(8,25)(9,25)(10,25)(11,25)(12,25)(13,25)(14,25)(15,25)(16,25)(17,25)(18,25)(19,25)(20,25)(21,25)(22,25)(23,25)(24,25)(25,25)\n(1,50)(2,50)(3,50)(4,50)(5,50)(6,50)(7,50)(8,50)(9,50)(10,50)(11,50)(12,50)(13,50)(14,50)(15,50)(16,50)(17,50)(18,50)(19,50)(20,50)(21,50)(22,50)(23,50)(24,50)(25,50)(26,50)(27,50)(28,50)(29,50)(30,50)(31,50)(32,50)(33,50)(34,50)(35,50)(36,50)(37,50)(38,50)(39,50)(40,50)(41,50)(42,50)(43,50)(44,50)(45,50)(46,50)(47,50)(48,50)(49,50)(50,50)\n",
+        "is_sample": true
+      },
+      {
+        "input": "3\n5\n",
+        "output": "(1,3)(2,3)(3,3)\n(1,5)(2,5)(3,5)(4,5)(5,5)\n",
+        "is_sample": false
+      },
+      {
+        "input": "10\n",
+        "output": "(1,10)(2,10)(3,10)(4,10)(5,10)(6,10)(7,10)(8,10)(9,10)(10,10)\n",
+        "is_sample": false
+      },
+      {
+        "input": "15\n20\n",
+        "output": "(1,15)(2,15)(3,15)(4,15)(5,15)(6,15)(7,15)(8,15)(9,15)(10,15)(11,15)(12,15)(13,15)(14,15)(15,15)\n(1,20)(2,20)(3,20)(4,20)(5,20)(6,20)(7,20)(8,20)(9,20)(10,20)(11,20)(12,20)(13,20)(14,20)(15,20)(16,20)(17,20)(18,20)(19,20)(20,20)\n",
+        "is_sample": false
+      },
+      {
+        "input": "30\n",
+        "output": "(1,30)(2,30)(3,30)(4,30)(5,30)(6,30)(7,30)(8,30)(9,30)(10,30)(11,30)(12,30)(13,30)(14,30)(15,30)(16,30)(17,30)(18,30)(19,30)(20,30)(21,30)(22,30)(23,30)(24,30)(25,30)(26,30)(27,30)(28,30)(29,30)(30,30)\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v;\n    v.reserve(n);\n    for (int i = 1; i <= n; i++) {\n      v.push_back(i);\n      cout << \"(\" << v.size() << \",\" << v.capacity() << \")\";\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140402A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "多退少補",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "resize",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入 5 個整數存入向量 v。請先呼叫 v.resize(3) 將長度縮減為 3，接著再呼叫 v.resize(6, 99) 將長度擴充為 6（新元素填 99），最後依序輸出向量內的所有元素（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入 5 個整數。",
+    "output_spec": "針對每筆測資輸出一行，輸出調整後的 6 個整數（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "10 20 30 40 50\n1 2 3 4 5\n",
+        "output": "10 20 30 99 99 99\n1 2 3 99 99 99\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "10 20 30 40 50\n1 2 3 4 5\n",
+        "output": "10 20 30 99 99 99\n1 2 3 99 99 99\n",
+        "is_sample": true
+      },
+      {
+        "input": "11 22 33 44 55\n",
+        "output": "11 22 33 99 99 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "90 80 70 60 50\n12 34 56 78 90\n",
+        "output": "90 80 70 99 99 99\n12 34 56 99 99 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "99 99 99 10 20\n",
+        "output": "99 99 99 99 99 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "15 25 35 45 55\n",
+        "output": "15 25 35 99 99 99\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  vector<int> v(5);\n  while (cin >> v[0] >> v[1] >> v[2] >> v[3] >> v[4]) {\n    v.resize(3);\n    v.resize(6, 99);\n    for (int i = 0; i < (int)v.size(); i++) {\n      cout << v[i] << (i + 1 == (int)v.size() ? \"\" : \" \");\n    }\n    cout << endl;\n    v.resize(5);\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140402B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "縮放容器",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "resize",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n 與 n 個整數存入向量，再輸入目標長度 m。\n請呼叫 v.resize(m, 0) 將向量大小重設為 m（不足處補 0），並依序輸出重設後的所有元素（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入 n、n 個整數與目標長度 m。",
+    "output_spec": "針對每筆測資輸出一行，輸出重設後的所有元素（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "3 7 8 9 5\n4 1 2 3 4 2\n",
+        "output": "7 8 9 0 0\n1 2\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "3 7 8 9 5\n4 1 2 3 4 2\n",
+        "output": "7 8 9 0 0\n1 2\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 10 20 30 40 50 5\n",
+        "output": "10 20 30 40 50\n",
+        "is_sample": false
+      },
+      {
+        "input": "3 11 22 33 1\n",
+        "output": "11\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 99 88 77 66 6\n",
+        "output": "99 88 77 66 0 0\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 12 23 34 45 56 67 4\n",
+        "output": "12 23 34 45\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    int m;\n    cin >> m;\n    v.resize(m, 0);\n    for (int i = 0; i < m; i++) {\n      cout << v[i] << (i + 1 == m ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140501A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "指標走訪",
+    "difficulty": "基礎",
+    "tags": [
+      "指標",
+      "陣列",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "宣告一維陣列 int a[100]，連續輸入正整數 n（n <= 100）與 n 個整數。\n請使用指標算術 *(a + i) 或游標指標 int *p 走訪陣列，將每個元素值加 10 後依序輸出（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n（n <= 100），接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，輸出每個元素加 10 後的結果（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "4 5 12 23 34\n3 1 2 3\n",
+        "output": "15 22 33 44\n11 12 13\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "4 5 12 23 34\n3 1 2 3\n",
+        "output": "15 22 33 44\n11 12 13\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 10 20 30\n",
+        "output": "20 30 40\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 90 91 92 93 94\n",
+        "output": "100 101 102 103 104\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 11 22 33 44 55 66\n",
+        "output": "21 32 43 54 65 76\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 15 25 35 45\n",
+        "output": "25 35 45 55\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  int n;\n  int a[100];\n  while (cin >> n) {\n    for (int i = 0; i < n; i++) cin >> *(a + i);\n    for (int i = 0; i < n; i++) {\n      cout << (*(a + i) + 10) << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140501B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "指標逆訪",
+    "difficulty": "基礎",
+    "tags": [
+      "指標",
+      "陣列",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入正整數 n（n <= 100）與 n 個整數存入一維陣列 arr。\n請將指標 p 初始化指向最後一個元素 arr + n - 1，利用 p-- 由後往前逆序輸出所有元素（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n（n <= 100），接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，由後往前逆序輸出所有元素（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "4 10 20 30 40\n3 7 8 9\n",
+        "output": "40 30 20 10\n9 8 7\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "4 10 20 30 40\n3 7 8 9\n",
+        "output": "40 30 20 10\n9 8 7\n",
+        "is_sample": true
+      },
+      {
+        "input": "3 11 22 33\n",
+        "output": "33 22 11\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 99 88 77 66 55\n",
+        "output": "55 66 77 88 99\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 12 34 56 78 90 10\n",
+        "output": "10 90 78 56 34 12\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 45 35 25 15\n",
+        "output": "15 25 35 45\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  int a[100];\n  int n;\n  while (cin >> n) {\n    for (int i = 0; i < n; i++) cin >> a[i];\n    for (int *p = a + n - 1; p >= a; p--) {\n      cout << *p << (p == a ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140502A",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "區間加總",
+    "difficulty": "中等",
+    "tags": [
+      "指標",
+      "雙指標",
+      "陣列",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "請自訂一個以雙指標為參數的函式 int range_sum(int *L, int *R)，計算從指標 L（含）到指標 R（不含）之間所有元素的總和。\n連續輸入正整數 n 與 n 個整數存入陣列後，再輸入兩個索引 a 與 b（0 <= a <= b < n），呼叫 range_sum(arr + a, arr + b + 1) 輸出閉區間 [a, b] 的元素總和。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入 n、n 個整數，以及兩個索引 a 與 b（0 <= a <= b < n）。",
+    "output_spec": "針對每筆測資輸出一行，為閉區間 [a, b] 的元素總和。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 10 20 30 40 50 1 3\n4 5 10 15 20 0 2\n",
+        "output": "90\n30\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 10 20 30 40 50 1 3\n4 5 10 15 20 0 2\n",
+        "output": "90\n30\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 10 20 30 40 50 0 4\n",
+        "output": "150\n",
+        "is_sample": false
+      },
+      {
+        "input": "5 10 20 30 40 50 2 2\n",
+        "output": "30\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 11 22 33 44 55 66 3 5\n",
+        "output": "165\n",
+        "is_sample": false
+      },
+      {
+        "input": "4 99 88 77 66 1 2\n",
+        "output": "165\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint range_sum(int *L, int *R) {\n  int sum = 0;\n  for (int *p = L; p < R; p++) sum += *p;\n  return sum;\n}\n\nint main() {\n  int n;\n  int arr[100];\n  while (cin >> n) {\n    for (int i = 0; i < n; i++) cin >> arr[i];\n    int a, b;\n    cin >> a >> b;\n    cout << range_sum(arr + a, arr + b + 1) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "140502B",
+    "unit": "CPC14-向量容器，一維陣列",
+    "source_file": "CPC14",
+    "title": "陣列反轉",
+    "difficulty": "中等",
+    "tags": [
+      "指標",
+      "雙指標",
+      "陣列",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "自訂函式 void rev_arr(int *L, int *R)，將指標區間 [L, R) 內的元素原地反轉。\n連續輸入 n 與 n 個整數存入一維陣列，呼叫 rev_arr(arr, arr + n) 後輸出整個陣列（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n（n <= 100），接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，輸出反轉後的陣列元素（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "5 1 2 3 4 5\n3 10 20 30\n",
+        "output": "5 4 3 2 1\n30 20 10\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "5 1 2 3 4 5\n3 10 20 30\n",
+        "output": "5 4 3 2 1\n30 20 10\n",
+        "is_sample": true
+      },
+      {
+        "input": "4 11 22 33 44\n",
+        "output": "44 33 22 11\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 10 20 30 40 50 60\n",
+        "output": "60 50 40 30 20 10\n",
+        "is_sample": false
+      },
+      {
+        "input": "1 99\n2 12 34\n",
+        "output": "99\n34 12\n",
+        "is_sample": false
+      },
+      {
+        "input": "7 15 25 35 45 55 65 75\n",
+        "output": "75 65 55 45 35 25 15\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid rev_arr(int *L, int *R) {\n  R--;\n  while (L < R) {\n    int t = *L;\n    *L = *R;\n    *R = t;\n    L++;\n    R--;\n  }\n}\n\nint main() {\n  int arr[100];\n  int n;\n  while (cin >> n) {\n    for (int i = 0; i < n; i++) cin >> *(arr + i);\n    rev_arr(arr, arr + n);\n    for (int i = 0; i < n; i++) {\n      cout << *(arr + i) << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
   }
 ]

@@ -27,20 +27,28 @@ public sealed class MainForm : Form
         _baseDir = baseDir;
         _engine = new JudgeEngine(baseDir);
 
-        Text = "期末考題庫 Online Judge";
+        Text = "期末考題庫 Online Judge v1.2.0";
         Width = 1360;
         Height = 860;
         MinimumSize = new Size(980, 640);
         StartPosition = FormStartPosition.CenterScreen;
-        BackColor = Color.FromArgb(8, 10, 15);
-        ForeColor = Color.FromArgb(216, 224, 235);
+        BackColor = Color.FromArgb(12, 14, 18);
+        ForeColor = Color.FromArgb(226, 232, 240);
+        try
+        {
+            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        }
+        catch
+        {
+            // ignore if icon extraction fails
+        }
 
         EnableDarkTitleBar();
 
         _webView = new WebView2
         {
             Dock = DockStyle.Fill,
-            DefaultBackgroundColor = Color.FromArgb(8, 10, 15)
+            DefaultBackgroundColor = Color.FromArgb(12, 14, 18)
         };
         Controls.Add(_webView);
 
