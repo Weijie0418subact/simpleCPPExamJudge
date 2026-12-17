@@ -2836,5 +2836,927 @@
       }
     ],
     "reference_code": "#include<iostream>\nusing namespace std;\n\nvoid rev_arr(int *L, int *R) {\n  R--;\n  while (L < R) {\n    int t = *L;\n    *L = *R;\n    *R = t;\n    L++;\n    R--;\n  }\n}\n\nint main() {\n  int arr[100];\n  int n;\n  while (cin >> n) {\n    for (int i = 0; i < n; i++) cin >> *(arr + i);\n    rev_arr(arr, arr + n);\n    for (int i = 0; i < n; i++) {\n      cout << *(arr + i) << (i + 1 == n ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B01",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "英文內碼",
+    "difficulty": "基礎",
+    "tags": [
+      "字元",
+      "ASCII",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入一個英文字母，輸出其 ASCII 編碼。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個英文字母。",
+    "output_spec": "針對每筆測資輸出一行，為該字母對應的 ASCII 整數編碼。",
+    "note": "",
+    "samples": [
+      {
+        "input": "C\no\nd\ni\nn\ng\nP\na\ns\ns\n",
+        "output": "67\n111\n100\n105\n110\n103\n80\n97\n115\n115\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "C\no\nd\ni\nn\ng\nP\na\ns\ns\n",
+        "output": "67\n111\n100\n105\n110\n103\n80\n97\n115\n115\n",
+        "is_sample": true
+      },
+      {
+        "input": "A\nZ\na\nz\n",
+        "output": "65\n90\n97\n122\n",
+        "is_sample": false
+      },
+      {
+        "input": "H\ne\nl\nl\no\n",
+        "output": "72\n101\n108\n108\n111\n",
+        "is_sample": false
+      },
+      {
+        "input": "M\nC\nU\n",
+        "output": "77\n67\n85\n",
+        "is_sample": false
+      },
+      {
+        "input": "B\ny\ne\n",
+        "output": "66\n121\n101\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  char c;\n  while (cin >> c) {\n    cout << (int)c << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B02A",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "語法商餘",
+    "difficulty": "基礎",
+    "tags": [
+      "整數除法",
+      "取餘數",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "輸入兩個整數 a 與 b，輸出前數除以後數之 C++ 語法商數（a / b）及餘數（a % b）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 a 與 b（可能為正數或負數，b != 0）。",
+    "output_spec": "針對每筆測資輸出一行，輸出 a / b 與 a % b（以空格隔開）。",
+    "note": "本題直接依 C++ 內建 / 與 % 運算子計算商與餘。",
+    "samples": [
+      {
+        "input": "859 772\n-859 772\n859 -772\n-859 -772\n",
+        "output": "1 87\n-1 -87\n-1 87\n1 -87\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "859 772\n-859 772\n859 -772\n-859 -772\n",
+        "output": "1 87\n-1 -87\n-1 87\n1 -87\n",
+        "is_sample": true
+      },
+      {
+        "input": "1234 567\n-1234 567\n",
+        "output": "2 100\n-2 -100\n",
+        "is_sample": false
+      },
+      {
+        "input": "5000 -300\n-5000 -300\n",
+        "output": "-16 200\n16 -200\n",
+        "is_sample": false
+      },
+      {
+        "input": "9999 100\n-9999 100\n",
+        "output": "99 99\n-99 -99\n",
+        "is_sample": false
+      },
+      {
+        "input": "2048 256\n-2048 256\n",
+        "output": "8 0\n-8 0\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  long long a, b;\n  while (cin >> a >> b) {\n    cout << (a / b) << \" \" << (a % b) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B02B",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "除法商餘",
+    "difficulty": "基礎",
+    "tags": [
+      "數學",
+      "歐幾里得除法",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入兩個整數 a 與 b，輸出 a 除以 b 的數學商 Q 與餘 R。\n滿足 a = b * Q + R，其中 0 <= R < |b|。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個整數 a 與 b（可能為正數或負數，b != 0）。",
+    "output_spec": "針對每筆測資輸出一行，輸出 Q 與 R（以空格隔開），其中 0 <= R < |b|。",
+    "note": "當 C++ 的 a % b < 0 時，需將 R 加上 |b| 並相應調整商 Q。",
+    "samples": [
+      {
+        "input": "859 772\n813 119\n862 244\n",
+        "output": "1 87\n6 99\n3 130\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "859 772\n813 119\n862 244\n",
+        "output": "1 87\n6 99\n3 130\n",
+        "is_sample": true
+      },
+      {
+        "input": "-859 772\n859 -772\n-859 -772\n",
+        "output": "-2 685\n-1 87\n2 685\n",
+        "is_sample": false
+      },
+      {
+        "input": "-1000 300\n-1000 -300\n",
+        "output": "-4 200\n4 200\n",
+        "is_sample": false
+      },
+      {
+        "input": "2500 -400\n-2500 400\n",
+        "output": "-6 100\n-7 300\n",
+        "is_sample": false
+      },
+      {
+        "input": "9999 -999\n-9999 -999\n",
+        "output": "-10 9\n11 990\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<cmath>\nusing namespace std;\n\nint main() {\n  long long a, b;\n  while (cin >> a >> b) {\n    long long q = a / b;\n    long long r = a % b;\n    if (r < 0) {\n      if (b > 0) {\n        r += b;\n        q -= 1;\n      } else {\n        r -= b;\n        q += 1;\n      }\n    }\n    cout << q << \" \" << r << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B03A",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "八元現形",
+    "difficulty": "基礎",
+    "tags": [
+      "二進位",
+      "bitset",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入一個 0~255 的數字，輸出其二進位表達式，補齊前導零到八個位置。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 n（0 <= n <= 255）。",
+    "output_spec": "針對每筆測資輸出一行 8 位元二進位字串。",
+    "note": "可使用 <bitset> 的 bitset<8>(n) 快速輸出。",
+    "samples": [
+      {
+        "input": "0\n1\n2\n3\n4\n5\n6\n7\n",
+        "output": "00000000\n00000001\n00000010\n00000011\n00000100\n00000101\n00000110\n00000111\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "0\n1\n2\n3\n4\n5\n6\n7\n",
+        "output": "00000000\n00000001\n00000010\n00000011\n00000100\n00000101\n00000110\n00000111\n",
+        "is_sample": true
+      },
+      {
+        "input": "8\n15\n16\n",
+        "output": "00001000\n00001111\n00010000\n",
+        "is_sample": false
+      },
+      {
+        "input": "64\n127\n128\n",
+        "output": "01000000\n01111111\n10000000\n",
+        "is_sample": false
+      },
+      {
+        "input": "200\n254\n255\n",
+        "output": "11001000\n11111110\n11111111\n",
+        "is_sample": false
+      },
+      {
+        "input": "42\n85\n170\n",
+        "output": "00101010\n01010101\n10101010\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<bitset>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    cout << bitset<8>(n) << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B03B",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "十進二出",
+    "difficulty": "基礎",
+    "tags": [
+      "二進位",
+      "進位轉換",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入一個數字 n（-2e9 <= n <= 2e9），輸出其二進位表達式（不含多餘前導零，負數請加上負號 '-'）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 n（-2000000000 <= n <= 2000000000）。",
+    "output_spec": "針對每筆測資輸出一行，為 n 的二進位表達式。",
+    "note": "",
+    "samples": [
+      {
+        "input": "0\n1\n2\n3\n4\n5\n6\n7\n",
+        "output": "0\n1\n10\n11\n100\n101\n110\n111\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "0\n1\n2\n3\n4\n5\n6\n7\n",
+        "output": "0\n1\n10\n11\n100\n101\n110\n111\n",
+        "is_sample": true
+      },
+      {
+        "input": "-1\n-5\n-10\n",
+        "output": "-1\n-101\n-1010\n",
+        "is_sample": false
+      },
+      {
+        "input": "16\n31\n255\n",
+        "output": "10000\n11111\n11111111\n",
+        "is_sample": false
+      },
+      {
+        "input": "1024\n65535\n",
+        "output": "10000000000\n1111111111111111\n",
+        "is_sample": false
+      },
+      {
+        "input": "-1000000\n2000000000\n",
+        "output": "-11110100001001000000\n1110111001101011001010000000000\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<string>\n#include<algorithm>\nusing namespace std;\n\nint main() {\n  long long n;\n  while (cin >> n) {\n    if (n == 0) {\n      cout << \"0\" << endl;\n      continue;\n    }\n    bool neg = n < 0;\n    unsigned long long x = neg ? (unsigned long long)(-n) : (unsigned long long)n;\n    string s;\n    while (x > 0) {\n      s.push_back((x & 1) ? '1' : '0');\n      x >>= 1;\n    }\n    reverse(s.begin(), s.end());\n    if (neg) cout << \"-\";\n    cout << s << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B04",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "三數四則",
+    "difficulty": "基礎",
+    "tags": [
+      "自訂函式",
+      "四則運算",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "輸入 a p b q c，其中 a, b, c 為三整數，p, q 為 +, -, *, / 之一，請依照先乘除後加減計算其值，其中除法為整數除法。\n（可利用自訂函數 cal(a, p, cal(b, q, c)) 與 cal(cal(a, p, b), q, c)）",
+    "input_spec": "多筆測資直到 EOF，每筆輸入格式為 a p b q c（運算元與運算子間無空白，例如 124*143/268）。",
+    "output_spec": "針對每筆測資輸出一行，為運算後的整數結果。",
+    "note": "",
+    "samples": [
+      {
+        "input": "124*143/268\n305+650*573\n724+552/253\n",
+        "output": "66\n372755\n726\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "124*143/268\n305+650*573\n724+552/253\n",
+        "output": "66\n372755\n726\n",
+        "is_sample": true
+      },
+      {
+        "input": "100+200+300\n500-200-100\n",
+        "output": "600\n200\n",
+        "is_sample": false
+      },
+      {
+        "input": "200-100*3\n800-600/3\n",
+        "output": "-100\n600\n",
+        "is_sample": false
+      },
+      {
+        "input": "150*200+50\n900/300-10\n",
+        "output": "30050\n-7\n",
+        "is_sample": false
+      },
+      {
+        "input": "400/200*500\n123+456-789\n",
+        "output": "1000\n-210\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nlong long cal(long long x, char op, long long y) {\n  if (op == '+') return x + y;\n  if (op == '-') return x - y;\n  if (op == '*') return x * y;\n  return x / y;\n}\n\nint main() {\n  long long a, b, c;\n  char p, q;\n  while (cin >> a >> p >> b >> q >> c) {\n    if ((p == '+' || p == '-') && (q == '*' || q == '/')) {\n      cout << cal(a, p, cal(b, q, c)) << endl;\n    } else {\n      cout << cal(cal(a, p, b), q, c) << endl;\n    }\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B05",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "成績等第",
+    "difficulty": "基礎",
+    "tags": [
+      "switch",
+      "條件判斷",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "CPE 參賽中：\n解出 6~7 題者，等第 A+。\n解出 4~5 題者，等第 A。\n解出 3 題者，等第 A-。\n解出 2 題者，等第 B。\n解出 1 題者，等第 C。\n解出 0 題者，等第 F。\n輸入解題數，輸出其等第。（利用 switch）",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 n（0 <= n <= 7）。",
+    "output_spec": "針對每筆測資輸出一行對應之等第。",
+    "note": "",
+    "samples": [
+      {
+        "input": "0\n1\n2\n3\n4\n5\n6\n7\n",
+        "output": "F\nC\nB\nA-\nA\nA\nA+\nA+\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "0\n1\n2\n3\n4\n5\n6\n7\n",
+        "output": "F\nC\nB\nA-\nA\nA\nA+\nA+\n",
+        "is_sample": true
+      },
+      {
+        "input": "7\n6\n5\n4\n",
+        "output": "A+\nA+\nA\nA\n",
+        "is_sample": false
+      },
+      {
+        "input": "3\n2\n1\n0\n",
+        "output": "A-\nB\nC\nF\n",
+        "is_sample": false
+      },
+      {
+        "input": "5\n0\n7\n3\n",
+        "output": "A\nF\nA+\nA-\n",
+        "is_sample": false
+      },
+      {
+        "input": "1\n4\n6\n2\n",
+        "output": "C\nA\nA+\nB\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    switch (n) {\n      case 6: case 7: cout << \"A+\" << endl; break;\n      case 4: case 5: cout << \"A\" << endl; break;\n      case 3: cout << \"A-\" << endl; break;\n      case 2: cout << \"B\" << endl; break;\n      case 1: cout << \"C\" << endl; break;\n      default: cout << \"F\" << endl; break;\n    }\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B06A",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "蒸九而盡",
+    "difficulty": "基礎",
+    "tags": [
+      "迴圈",
+      "因數",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入一正整數，將其 9 的因子除盡後輸出。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個正整數 n。",
+    "output_spec": "針對每筆測資輸出一行，為不斷除以 9 直到無法被 9 整除後的結果。",
+    "note": "",
+    "samples": [
+      {
+        "input": "1\n9\n24\n243\n486\n",
+        "output": "1\n1\n24\n3\n6\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "1\n9\n24\n243\n486\n",
+        "output": "1\n1\n24\n3\n6\n",
+        "is_sample": true
+      },
+      {
+        "input": "81\n729\n6561\n",
+        "output": "1\n1\n1\n",
+        "is_sample": false
+      },
+      {
+        "input": "18\n27\n36\n",
+        "output": "2\n3\n4\n",
+        "is_sample": false
+      },
+      {
+        "input": "59049\n118098\n",
+        "output": "1\n2\n",
+        "is_sample": false
+      },
+      {
+        "input": "900\n9000\n12345\n",
+        "output": "100\n1000\n12345\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  long long n;\n  while (cin >> n) {\n    while (n % 9 == 0) n /= 9;\n    cout << n << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B06B",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "除二務盡",
+    "difficulty": "基礎",
+    "tags": [
+      "迴圈",
+      "因數",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入一正整數，將其 2 的因子除盡後輸出。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個正整數 n。",
+    "output_spec": "針對每筆測資輸出一行，為不斷除以 2 直到無法被 2 整除後的結果。",
+    "note": "",
+    "samples": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n8\n9\n",
+        "output": "1\n1\n3\n1\n5\n3\n7\n1\n9\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n8\n9\n",
+        "output": "1\n1\n3\n1\n5\n3\n7\n1\n9\n",
+        "is_sample": true
+      },
+      {
+        "input": "16\n32\n64\n1024\n",
+        "output": "1\n1\n1\n1\n",
+        "is_sample": false
+      },
+      {
+        "input": "12\n24\n48\n96\n",
+        "output": "3\n3\n3\n3\n",
+        "is_sample": false
+      },
+      {
+        "input": "32768\n98304\n",
+        "output": "1\n3\n",
+        "is_sample": false
+      },
+      {
+        "input": "100\n200\n300\n",
+        "output": "25\n25\n75\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  long long n;\n  while (cin >> n) {\n    while (n % 2 == 0) n /= 2;\n    cout << n << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B07",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "小蟲危機",
+    "difficulty": "基礎",
+    "tags": [
+      "迴圈",
+      "字串",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "大公雞準備吃早餐，從籃子裡把出毛毛蟲數條，命令毛毛蟲排隊，想用目視法選出最長的那一條毛毛蟲先果腹。\n現在輸入數條毛毛蟲的身長，請將毛毛蟲用波浪符號(~)畫出，一列畫一條毛毛蟲，身長為 n，則畫 n 個波浪符號(~)。（利用 while(cin>>n)）",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個正整數 n。",
+    "output_spec": "針對每筆測資輸出一行，包含 n 個 '~' 字元。",
+    "note": "",
+    "samples": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n",
+        "output": "~\n~~\n~~~\n~~~~\n~~~~~\n~~~~~~\n~~~~~~~\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n",
+        "output": "~\n~~\n~~~\n~~~~\n~~~~~\n~~~~~~\n~~~~~~~\n",
+        "is_sample": true
+      },
+      {
+        "input": "8\n9\n10\n",
+        "output": "~~~~~~~~\n~~~~~~~~~\n~~~~~~~~~~\n",
+        "is_sample": false
+      },
+      {
+        "input": "15\n20\n",
+        "output": "~~~~~~~~~~~~~~~\n~~~~~~~~~~~~~~~~~~~~\n",
+        "is_sample": false
+      },
+      {
+        "input": "3\n1\n5\n",
+        "output": "~~~\n~\n~~~~~\n",
+        "is_sample": false
+      },
+      {
+        "input": "25\n12\n",
+        "output": "~~~~~~~~~~~~~~~~~~~~~~~~~\n~~~~~~~~~~~~\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<string>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    cout << string(n, '~') << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B08",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "第一數字",
+    "difficulty": "基礎",
+    "tags": [
+      "字串",
+      "find_first_of",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入一個字串，輸出字串中第一個數字出現的索引位置（從 0 開始），如果找不到，則輸出 -1。（可利用 find_first_of 等）",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個不含空白的英數字串 s。",
+    "output_spec": "針對每筆測資輸出一行，為第一個數字（'0'~'9'）的索引位置，若無則輸出 -1。",
+    "note": "",
+    "samples": [
+      {
+        "input": "HzuOZNMGwd\nJPM8PexxjtXo\nvmRWajxWw46I5DCK\n",
+        "output": "-1\n3\n9\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "HzuOZNMGwd\nJPM8PexxjtXo\nvmRWajxWw46I5DCK\n",
+        "output": "-1\n3\n9\n",
+        "is_sample": true
+      },
+      {
+        "input": "0abc\nabc9\n",
+        "output": "0\n3\n",
+        "is_sample": false
+      },
+      {
+        "input": "HelloWorld\nCpp17Standard\n",
+        "output": "-1\n3\n",
+        "is_sample": false
+      },
+      {
+        "input": "NoDigitsHere\nOnlyLettersXYZ\n",
+        "output": "-1\n-1\n",
+        "is_sample": false
+      },
+      {
+        "input": "abcde12345\nA1B2C3\n",
+        "output": "5\n1\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<string>\nusing namespace std;\n\nint main() {\n  string s;\n  while (cin >> s) {\n    size_t pos = s.find_first_of(\"0123456789\");\n    if (pos == string::npos) cout << -1 << endl;\n    else cout << pos << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B09",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "前五亂數",
+    "difficulty": "基礎",
+    "tags": [
+      "亂數",
+      "srand",
+      "rand",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入 S 與 N，以 S 為種子（srand(S)），將前五個亂數（rand()）對 N 求餘數後輸出（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入兩個正整數 S（1000 <= S <= 9999）與 N（100 <= N <= 999）。",
+    "output_spec": "針對每筆測資輸出一行 5 個整數（以空格隔開）。",
+    "note": "本題使用 Windows C 標準函式庫之 srand()/rand() 序列。",
+    "samples": [
+      {
+        "input": "2581 404\n7994 140\n3660 741\n2255 869\n",
+        "output": "387 156 252 349 127\n103 44 121 27 95\n134 92 82 614 346\n450 277 305 532 333\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "2581 404\n7994 140\n3660 741\n2255 869\n",
+        "output": "387 156 252 349 127\n103 44 121 27 95\n134 92 82 614 346\n450 277 305 532 333\n",
+        "is_sample": true
+      },
+      {
+        "input": "1000 100\n2000 500\n",
+        "output": "4 21 49 38 9\n69 224 461 140 432\n",
+        "is_sample": false
+      },
+      {
+        "input": "1234 999\n5678 250\n",
+        "output": "72 213 773 766 79\n80 155 25 140 92\n",
+        "is_sample": false
+      },
+      {
+        "input": "9999 777\n4321 333\n",
+        "output": "57 441 302 106 78\n163 13 259 158 331\n",
+        "is_sample": false
+      },
+      {
+        "input": "1111 456\n8888 654\n",
+        "output": "18 215 436 306 395\n287 561 342 433 650\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<cstdlib>\nusing namespace std;\n\nint main() {\n  unsigned int s;\n  int n;\n  while (cin >> s >> n) {\n    srand(s);\n    for (int i = 0; i < 5; i++) {\n      cout << (rand() % n) << (i == 4 ? \"\" : \" \");\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B10",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "檔案千秋",
+    "difficulty": "基礎",
+    "tags": [
+      "檔案輸出",
+      "ofstream",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入整數，將該些整數平方後，寫入 \"square.txt\" 中，並印到標準輸出串流中。（利用 ofstream fout(\"square.txt\")）",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 x（1000 <= x <= 9999）。",
+    "output_spec": "針對每筆測資於標準輸出及 square.txt 各輸出一行 x * x。",
+    "note": "",
+    "samples": [
+      {
+        "input": "1\n2\n3\n4\n",
+        "output": "1\n4\n9\n16\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "1\n2\n3\n4\n",
+        "output": "1\n4\n9\n16\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n20\n30\n",
+        "output": "100\n400\n900\n",
+        "is_sample": false
+      },
+      {
+        "input": "1000\n2000\n3000\n",
+        "output": "1000000\n4000000\n9000000\n",
+        "is_sample": false
+      },
+      {
+        "input": "1234\n5678\n9999\n",
+        "output": "1522756\n32239684\n99980001\n",
+        "is_sample": false
+      },
+      {
+        "input": "42\n99\n500\n",
+        "output": "1764\n9801\n250000\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<fstream>\nusing namespace std;\n\nint main() {\n  ofstream fout(\"square.txt\");\n  long long x;\n  while (cin >> x) {\n    long long sq = x * x;\n    fout << sq << endl;\n    cout << sq << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B11",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "前N質數",
+    "difficulty": "基礎",
+    "tags": [
+      "自訂函式",
+      "質數",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "製作函數 isprime，利用 main 函數，連續輸入正整數 n，輸出前 n 個質數（以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個正整數 n（1 <= n <= 30）。",
+    "output_spec": "針對每筆測資輸出一行，依序輸出前 n 個質數（以空格隔開）。",
+    "note": "",
+    "samples": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n",
+        "output": "2\n2 3\n2 3 5\n2 3 5 7\n2 3 5 7 11\n2 3 5 7 11 13\n2 3 5 7 11 13 17\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n",
+        "output": "2\n2 3\n2 3 5\n2 3 5 7\n2 3 5 7 11\n2 3 5 7 11 13\n2 3 5 7 11 13 17\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n",
+        "output": "2 3 5 7 11 13 17 19 23 29\n",
+        "is_sample": false
+      },
+      {
+        "input": "15\n",
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47\n",
+        "is_sample": false
+      },
+      {
+        "input": "20\n",
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71\n",
+        "is_sample": false
+      },
+      {
+        "input": "30\n",
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103 107 109 113\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\nusing namespace std;\n\nbool isprime(int x) {\n  if (x < 2) return false;\n  for (int i = 2; i * i <= x; i++) {\n    if (x % i == 0) return false;\n  }\n  return true;\n}\n\nint main() {\n  int n;\n  while (cin >> n) {\n    int cnt = 0, cur = 2;\n    while (cnt < n) {\n      if (isprime(cur)) {\n        if (cnt > 0) cout << \" \";\n        cout << cur;\n        cnt++;\n      }\n      cur++;\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B12",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "數列集合",
+    "difficulty": "基礎",
+    "tags": [
+      "set",
+      "排序",
+      "去重",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "輸入一數列（先個數 n 後接 n 個元素），輸出其集合（去除重複項並由小到大排序，以空格隔開）。",
+    "input_spec": "多筆測資直到 EOF，每筆先輸入正整數 n，接著輸入 n 個整數。",
+    "output_spec": "針對每筆測資輸出一行，由小到大輸出所有不重複的整數（以空格隔開）。",
+    "note": "可使用 <set> 的 std::set<int> 自動去重與排序。",
+    "samples": [
+      {
+        "input": "10 14 3 15 13 18 14 13 19 15 18\n9 11 3 4 7 7 7 7 10 11\n13 16 4 11 16 11 7 4 4 4 17 17 16 11\n",
+        "output": "3 13 14 15 18 19\n3 4 7 10 11\n4 7 11 16 17\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "10 14 3 15 13 18 14 13 19 15 18\n9 11 3 4 7 7 7 7 10 11\n13 16 4 11 16 11 7 4 4 4 17 17 16 11\n",
+        "output": "3 13 14 15 18 19\n3 4 7 10 11\n4 7 11 16 17\n",
+        "is_sample": true
+      },
+      {
+        "input": "5 5 5 5 5 5\n",
+        "output": "5\n",
+        "is_sample": false
+      },
+      {
+        "input": "6 20 10 20 5 10 1\n",
+        "output": "1 5 10 20\n",
+        "is_sample": false
+      },
+      {
+        "input": "8 9 8 7 6 5 4 3 2\n",
+        "output": "2 3 4 5 6 7 8 9\n",
+        "is_sample": false
+      },
+      {
+        "input": "7 1 2 1 3 2 4 3\n",
+        "output": "1 2 3 4\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<set>\nusing namespace std;\n\nint main() {\n  int n;\n  while (cin >> n) {\n    set<int> st;\n    for (int i = 0; i < n; i++) {\n      int x;\n      cin >> x;\n      st.insert(x);\n    }\n    bool first = true;\n    for (int x : st) {\n      if (!first) cout << \" \";\n      cout << x;\n      first = false;\n    }\n    cout << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B13",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "數第十小",
+    "difficulty": "基礎",
+    "tags": [
+      "vector",
+      "sort",
+      "stringstream",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入不定個數字（每行一筆測資，至少 10 個數），輸出第 10 小的數。（Hint：排序後輸出索引 9 的元素）",
+    "input_spec": "多筆測資直到 EOF，每行包含 10~30 個以空白隔開的整數。",
+    "output_spec": "針對每行輸出一行，為排序後的第 10 小數字（v[9]）。",
+    "note": "建議使用 getline() 搭配 stringstream 讀取每行不定個數的整數。",
+    "samples": [
+      {
+        "input": "67 74 67 11 18 10 48 47 91 57 39 29 28 80 60 39 47 85 77 54 20 23 58 78 49 83\n81 61 95 71 67 81 70 90 70 29 41 76 38 27 88 73 18 17 71 34 56 31\n83 31 71 49 88 75 52 40 36 82 68 93 41 88 84 93 81 92 92 50 97 17 97 16\n",
+        "output": "47\n61\n68\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "67 74 67 11 18 10 48 47 91 57 39 29 28 80 60 39 47 85 77 54 20 23 58 78 49 83\n81 61 95 71 67 81 70 90 70 29 41 76 38 27 88 73 18 17 71 34 56 31\n83 31 71 49 88 75 52 40 36 82 68 93 41 88 84 93 81 92 92 50 97 17 97 16\n",
+        "output": "47\n61\n68\n",
+        "is_sample": true
+      },
+      {
+        "input": "10 20 30 40 50 60 70 80 90 99\n",
+        "output": "99\n",
+        "is_sample": false
+      },
+      {
+        "input": "99 88 77 66 55 44 33 22 11 10 12 13\n",
+        "output": "77\n",
+        "is_sample": false
+      },
+      {
+        "input": "50 50 50 50 50 50 50 50 50 50 10 20\n",
+        "output": "50\n",
+        "is_sample": false
+      },
+      {
+        "input": "91 12 83 24 75 36 67 48 59 10 21 32 43 54 65\n",
+        "output": "59\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<vector>\n#include<string>\n#include<sstream>\n#include<algorithm>\nusing namespace std;\n\nint main() {\n  string line;\n  while (getline(cin, line)) {\n    stringstream ss(line);\n    vector<int> v;\n    int x;\n    while (ss >> x) v.push_back(x);\n    if (v.size() < 10) continue;\n    sort(v.begin(), v.end());\n    cout << v[9] << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B14",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "幸運七七",
+    "difficulty": "中等",
+    "tags": [
+      "大數",
+      "字串",
+      "取餘數",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "連續輸入一個很長很長的正整數，輸出其是否為 77 的倍數。（Hint：以字串讀取並逐位求餘）",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個大整數字串 s。",
+    "output_spec": "若為 77 的倍數輸出 Yes，否則輸出 No。",
+    "note": "",
+    "samples": [
+      {
+        "input": "77\n99\n35979029181396592755990740367000\n10261745536903416555199497581515\n",
+        "output": "Yes\nNo\nNo\nYes\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "77\n99\n35979029181396592755990740367000\n10261745536903416555199497581515\n",
+        "output": "Yes\nNo\nNo\nYes\n",
+        "is_sample": true
+      },
+      {
+        "input": "154\n770000000000000000000000000000\n",
+        "output": "Yes\nYes\n",
+        "is_sample": false
+      },
+      {
+        "input": "100000000000000000000000000001\n77777777777777777777777777\n",
+        "output": "No\nYes\n",
+        "is_sample": false
+      },
+      {
+        "input": "123456789012345678901234567890\n",
+        "output": "No\n",
+        "is_sample": false
+      },
+      {
+        "input": "77077077077077077077077077077\n77077077077077077077077077078\n",
+        "output": "Yes\nNo\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<string>\nusing namespace std;\n\nint main() {\n  string s;\n  while (cin >> s) {\n    int rem = 0;\n    for (char c : s) {\n      if (c >= '0' && c <= '9') {\n        rem = (rem * 10 + (c - '0')) % 77;\n      }\n    }\n    cout << (rem == 0 ? \"Yes\" : \"No\") << endl;\n  }\n  return 0;\n}\n"
+  },
+  {
+    "id": "1312-B15",
+    "unit": "CPC17.5-CCEB-1312",
+    "source_file": "CCEB-1312",
+    "title": "數字中文",
+    "difficulty": "進階",
+    "tags": [
+      "字串",
+      "模擬",
+      "EOF多筆測資"
+    ],
+    "time_limit_sec": 2.0,
+    "statement": "輸入一個整數（0 ~ 99999999），輸出其繁體中文數字描述。",
+    "input_spec": "多筆測資直到 EOF，每筆輸入一個整數 n（0 <= n <= 99999999）。",
+    "output_spec": "針對每筆測資輸出一行對應的中文數字（例如 30000094 -> 三千萬零九十四，0 -> 零）。",
+    "note": "可將 8 位數拆分為「萬節」（n / 10000）與「個節」（n % 10000）分別轉換，並注意跨節補「零」的規則。",
+    "samples": [
+      {
+        "input": "30000094\n75025004\n26013001\n41004007\n70003004\n0\n",
+        "output": "三千萬零九十四\n七千五百零二萬五千零四\n二千六百零一萬三千零一\n四千一百萬四千零七\n七千萬三千零四\n零\n"
+      }
+    ],
+    "testcases": [
+      {
+        "input": "30000094\n75025004\n26013001\n41004007\n70003004\n0\n",
+        "output": "三千萬零九十四\n七千五百零二萬五千零四\n二千六百零一萬三千零一\n四千一百萬四千零七\n七千萬三千零四\n零\n",
+        "is_sample": true
+      },
+      {
+        "input": "10\n15\n100\n105\n",
+        "output": "一十\n一十五\n一百\n一百零五\n",
+        "is_sample": false
+      },
+      {
+        "input": "1000\n1001\n1010\n1100\n",
+        "output": "一千\n一千零一\n一千零一十\n一千一百\n",
+        "is_sample": false
+      },
+      {
+        "input": "10000\n10001\n10010\n10100\n",
+        "output": "一萬\n一萬零一\n一萬零一十\n一萬零一百\n",
+        "is_sample": false
+      },
+      {
+        "input": "99999999\n50000000\n20050008\n",
+        "output": "九千九百九十九萬九千九百九十九\n五千萬\n二千零五萬零八\n",
+        "is_sample": false
+      }
+    ],
+    "reference_code": "#include<iostream>\n#include<string>\nusing namespace std;\n\nconst string DIG[10] = {\"零\", \"一\", \"二\", \"三\", \"四\", \"五\", \"六\", \"七\", \"八\", \"九\"};\nconst string UNIT[4] = {\"\", \"十\", \"百\", \"千\"};\n\nstring conv4(int n) {\n  int d[4] = {n % 10, (n / 10) % 10, (n / 100) % 10, (n / 1000) % 10};\n  string res;\n  bool needZero = false;\n  for (int i = 3; i >= 0; i--) {\n    if (d[i] == 0) {\n      if (!res.empty()) needZero = true;\n    } else {\n      if (needZero) {\n        res += \"零\";\n        needZero = false;\n      }\n      res += DIG[d[i]] + UNIT[i];\n    }\n  }\n  return res;\n}\n\nint main() {\n  int n;\n  while (cin >> n) {\n    if (n == 0) {\n      cout << \"零\" << endl;\n      continue;\n    }\n    int hi = n / 10000;\n    int lo = n % 10000;\n    string ans;\n    if (hi > 0) {\n      ans += conv4(hi) + \"萬\";\n      if (lo > 0) {\n        if (lo < 1000) ans += \"零\";\n        ans += conv4(lo);\n      }\n    } else {\n      ans += conv4(lo);\n    }\n    cout << ans << endl;\n  }\n  return 0;\n}\n"
   }
 ]

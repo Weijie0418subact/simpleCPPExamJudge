@@ -14,7 +14,7 @@ def main() -> None:
     with open(os.path.join(BASE_DIR, "problems.json"), "r", encoding="utf-8") as f:
         problems = json.load(f)
 
-    assert len(problems) == 54, f"Expected 54 problems, got {len(problems)}"
+    assert len(problems) == 72, f"Expected 72 problems, got {len(problems)}"
 
     health_info = judge.get_toolchain_info()
     print(
